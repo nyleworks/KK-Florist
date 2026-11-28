@@ -148,6 +148,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .kf-bar__panel { display: grid; gap: var(--space-3); }
 .kf-bar__hint { margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
 .kf-bar__next { justify-self: start; }
+@media (min-width: 900px) {
+  /* Desktop builder: options on the left, the bouquet pinned on the right so it stays in view while choosing. */
+  .kf-studio { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+  .kf-studio > .kf-bar { grid-column: 1; grid-row: 1; }
+  .kf-studio > .kf-canvas { grid-column: 2; grid-row: 1; position: sticky; top: calc(64px + var(--space-4)); height: min(680px, calc(100vh - 64px - var(--space-8))); height: min(680px, calc(100svh - 64px - var(--space-8))); min-height: 480px; }
+  .kf-studio .qty-list { grid-template-columns: 1fr; }
+}
 @media (max-width: 767px) {
   /* Phone builder: the bouquet stays pinned under the nav while the options scroll beneath it,
      so customers always see what they are changing. The bar flows in the page instead of covering the canvas. */
