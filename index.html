@@ -1,0 +1,1436 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>KK Florist Website</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Sniglet:wght@800&family=Figtree:wght@400;600;700&family=Dancing+Script:wght@600&display=swap">
+<style>
+/* Layout: one long scroll page, sections in the design system's order, every section pointing at the studio. */
+/* Tokens from the KK Florist design system (tokens.json). The system has one light theme, so this page commits to it. */
+:root {
+  color-scheme: light;
+  --paper: #faf6f0; --paper-raised: #ffffff; --blush: #f3dcd4; --line: #e4d8cc; --line-strong: #8f7d70;
+  --ink: #2a211c; --ink-muted: #6b5d54; --rose: #b4485a; --rose-deep: #943648; --on-rose: #ffffff;
+  --leaf: #3f5e45; --sun: #e8b04a; --whatsapp: #146c43; --focus: #2a211c;
+  --knit-slate: #3e5866; --knit-clay: #a85c3e; --knit-oat: #857468; --knit-sage: #557883; --knit-mustard: #9a6a12; --knit-brick: #9e3b2c;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-knit: "Sniglet", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-20: 80px;
+  --radius-sm: 8px; --radius-md: 16px; --radius-lg: 28px; --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(42,33,28,0.06), 0 8px 24px rgba(42,33,28,0.08);
+}
+
+/* ---- components/bundle.css (design system) ---- */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 24px; }
+.kf-display, .kf-h1, .kf-h2, .kf-h3 { font-family: var(--font-display); font-weight: 500; margin: 0; color: var(--ink); text-wrap: balance; }
+.kf-h1 { font-size: 56px; line-height: 60px; letter-spacing: -0.02em; }
+.kf-h2 { font-size: 36px; line-height: 42px; letter-spacing: -0.01em; }
+.kf-h3 { font-size: 22px; line-height: 28px; }
+@media (max-width: 640px) { .kf-h1 { font-size: 40px; line-height: 44px; } .kf-h2 { font-size: 30px; line-height: 36px; } }
+.kf-eyebrow { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rose-deep); margin: 0 0 var(--space-2); }
+.kf-muted { color: var(--ink-muted); }
+.kf-wrap { max-width: 1120px; margin: 0 auto; padding-left: max(var(--space-4), env(safe-area-inset-left, 0px)); padding-right: max(var(--space-4), env(safe-area-inset-right, 0px)); box-sizing: border-box; }
+@media (min-width: 768px) { .kf-wrap { padding-left: max(var(--space-8), env(safe-area-inset-left, 0px)); padding-right: max(var(--space-8), env(safe-area-inset-right, 0px)); } }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.kf-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; padding: var(--space-3) var(--space-6); box-sizing: border-box; border-radius: var(--radius-pill); border: 2px solid transparent; font: 600 14px/20px var(--font-sans); text-decoration: none; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+.kf-btn--primary { background: var(--rose); color: var(--on-rose); }
+.kf-btn--primary:hover { background: var(--rose-deep); }
+.kf-btn--secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+.kf-btn--secondary:hover { background: var(--ink); color: var(--paper); }
+.kf-btn--whatsapp { background: var(--whatsapp); color: #ffffff; }
+.kf-btn--whatsapp:hover { filter: brightness(0.9); }
+.kf-btn--sm { min-height: 36px; padding: var(--space-2) var(--space-4); }
+.kf-btn--block { width: 100%; }
+.kf-btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 11; background: var(--paper); }
+.kf-nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.kf-nav__in { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: var(--space-4); }
+.kf-nav__name { font-family: var(--font-display); font-size: 22px; font-weight: 500; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.kf-nav__links { display: flex; align-items: center; gap: var(--space-6); }
+.kf-nav__links a:not(.kf-btn) { font: 600 14px/20px var(--font-sans); color: var(--ink); text-decoration: none; }
+.kf-nav__links a:not(.kf-btn):hover { color: var(--rose-deep); }
+@media (max-width: 640px) { .kf-nav__links a:not(.kf-btn) { display: none; } }
+
+.kf-hero { background: var(--blush); padding-block: var(--space-12); }
+.kf-hero__grid { display: grid; gap: var(--space-8); align-items: center; }
+.kf-hero__grid > * { min-width: 0; }
+@media (min-width: 900px) { .kf-hero { padding-block: var(--space-20); } } 
+.kf-hero__sub { font-size: 18px; line-height: 28px; color: var(--ink); margin: var(--space-4) 0 var(--space-8); max-width: 34em; }
+.kf-hero__ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.kf-hero__photo { aspect-ratio: 4 / 3; max-width: 100%; border-radius: var(--radius-lg); background: var(--paper-raised); display: grid; place-items: center; color: var(--ink-muted); font-size: 14px; overflow: hidden; position: relative; }
+.kf-hero__photo .stage { height: 92%; margin-top: 4%; }
+.kf-hero__photo .ph-note { position: absolute; left: var(--space-4); bottom: var(--space-3); font-size: 12px; line-height: 16px; }
+
+.kf-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.kf-chip { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 40px; padding: var(--space-2) var(--space-4); box-sizing: border-box; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); background: var(--paper-raised); color: var(--ink); font: 600 14px/20px var(--font-sans); cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+.kf-chip:hover { border-color: var(--rose); }
+.kf-chip small::before { content: "· "; }
+.kf-chip[aria-pressed="true"], .kf-chip[aria-checked="true"] { background: var(--blush); border: 2px solid var(--rose); padding: calc(var(--space-2) - 1px) calc(var(--space-4) - 1px); }
+.kf-chip[aria-pressed="true"]::before, .kf-chip[aria-checked="true"]::before { content: "✓"; color: var(--rose-deep); }
+.kf-chip small { font-weight: 400; color: var(--ink-muted); font-size: 14px; }
+
+.kf-field { display: grid; gap: var(--space-2); }
+.kf-field label { font: 600 14px/20px var(--font-sans); }
+.kf-input { min-height: 44px; padding: var(--space-2) var(--space-3); box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--paper-raised); color: var(--ink); font: 400 16px/24px var(--font-sans); width: 100%; }
+
+.kf-studio { display: grid; gap: var(--space-4); }
+.kf-canvas { height: 60vh; height: 60svh; min-height: 320px; box-sizing: border-box; padding: var(--space-6); background: var(--paper-raised); border: 1px solid var(--line); border-radius: var(--radius-md); display: grid; grid-template-rows: 1fr auto; place-items: center; text-align: center; color: var(--ink-muted); font-size: 14px; line-height: 20px; overflow: hidden; }
+.kf-canvas .stage { height: 100%; min-height: 0; max-width: 100%; }
+.stage { position: relative; isolation: isolate; aspect-ratio: 3 / 4; height: 100%; max-width: 100%; margin: 0 auto; }
+.stage img { position: absolute; display: block; user-select: none; pointer-events: none; }
+.stage .st-flower { bottom: 20%; left: 50%; height: 64%; width: auto; transform-origin: 50% 100%; transition: transform .3s ease; }
+.stage .st-sleeve { bottom: 0; left: 50%; height: 44%; width: auto; transform: translateX(-50%); }
+.stage .st-back { z-index: 0; filter: brightness(.9) drop-shadow(0 6px 10px rgba(42,33,28,.12)); }
+.stage .st-front { z-index: 5000; }
+.stage .st-wrap { height: 74%; }
+.stage .st-back.st-wrap { filter: drop-shadow(0 6px 10px rgba(42,33,28,.12)); }
+.stage--empty { opacity: .35; }
+.st-stem { position: absolute; bottom: 20%; left: 50%; transform-origin: 50% 100%; pointer-events: none; }
+.st-stem img { position: static; display: block; height: 100%; width: auto; }
+.st-handle { position: absolute; left: 0; right: 0; top: -4%; height: 40%; border-radius: 50%; cursor: grab; touch-action: none; pointer-events: auto; }
+.st-handle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.st-stem.is-dragging .st-handle { cursor: grabbing; }
+.st-stem.is-selected img { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px var(--rose)); }
+.kf-canvas { position: relative; isolation: isolate; }
+.canvas-undo { position: absolute; top: var(--space-3); left: var(--space-3); z-index: 6001; display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 var(--space-3); border-radius: var(--radius-pill); border: 1px solid var(--line-strong); background: rgba(255,255,255,.92); color: var(--ink); font: 600 13px/1 var(--font-sans); cursor: pointer; }
+.canvas-undo[hidden] { display: none; }
+.canvas-clear { left: auto; right: var(--space-3); }
+.canvas-clear span { font-size: 14px; }
+.canvas-undo span { font-size: 18px; }
+.kf-canvas.has-sel .stage { touch-action: none; }
+.stem-hint { position: absolute; z-index: 6002; pointer-events: none; transform: translate(-50%, -50%); }
+.stem-hint[hidden] { display: none; }
+.stem-hint__ring { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 3px solid var(--rose); animation: kf-ping 1.2s ease-out infinite; }
+.stem-hint__txt { position: absolute; left: 50%; top: 30px; transform: translateX(-50%); white-space: nowrap; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--ink); color: #fff; font: 600 12px/16px var(--font-sans); }
+@keyframes kf-ping { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+.st-stem.is-hinting img { animation: kf-wiggle 1.2s ease-in-out 2; transform-origin: 50% 100%; }
+@keyframes kf-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(7deg); } 75% { transform: rotate(-7deg); } }
+@media (prefers-reduced-motion: reduce) { .stem-hint__ring, .st-stem.is-hinting img { animation: none; } }
+.order-bar { display: none; }
+.stem-rail { position: absolute; top: 50%; transform: translateY(-50%); z-index: 6001; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-2); background: rgba(255,255,255,.88); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: 0 4px 12px -6px rgba(42,33,28,.25); }
+.stem-rail[hidden] { display: none; }
+.stem-rail--left { left: var(--space-3); }
+.stem-rail--right { right: var(--space-3); }
+.stem-tools__name { font-size: 11px; line-height: 14px; color: var(--ink-muted); text-align: center; }
+.stem-tools__lbl { min-width: 40px; text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink-muted); }
+.stem-tools__btn { min-width: 40px; height: 40px; padding: 0 var(--space-2); border-radius: var(--radius-pill); border: 1px solid var(--line-strong); background: var(--paper-raised); color: var(--ink); font: 600 16px/1 var(--font-sans); cursor: pointer; }
+.stem-tools__btn--txt { width: 100%; font-size: 13px; padding: 0 var(--space-3); white-space: nowrap; }
+.stem-tools__btn:hover:not(:disabled) { border-color: var(--rose); }
+.stem-tools__btn:disabled { opacity: .45; cursor: default; }
+.st-stem.is-dragging img { filter: drop-shadow(0 8px 14px rgba(42,33,28,.28)); }
+.kf-canvas__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-2); }
+.kf-canvas__foot .kf-canvas__cap { margin: 0; }
+.kf-canvas__tip { margin: 0; font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+.kf-canvas__tip.is-off { display: none; }
+.qty-list { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.qty { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--paper-raised); transition: background-color .15s ease, border-color .15s ease; }
+.qty--on { background: var(--blush); border: 2px solid var(--rose); padding: calc(var(--space-2) - 1px) calc(var(--space-3) - 1px); }
+.qty img { height: 44px; width: 44px; flex: none; object-fit: contain; }
+.qty__name { display: grid; flex: 1; min-width: 0; font-size: 14px; line-height: 20px; }
+.qty__name small { color: var(--ink-muted); font-size: 12px; line-height: 16px; white-space: nowrap; }
+.qty__ctrl { display: flex; align-items: center; gap: var(--space-1); }
+.qty__btn { width: 36px; height: 36px; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); background: var(--paper-raised); color: var(--ink); font: 600 18px/1 var(--font-sans); cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
+.qty__btn:hover:not(:disabled) { border-color: var(--rose); }
+.qty__btn:disabled { opacity: .45; cursor: default; }
+.qty__n { min-width: 24px; text-align: center; font: 700 16px/24px var(--font-sans); font-variant-numeric: tabular-nums; }
+.qty--on .qty__n { color: var(--rose-deep); }
+.kf-chip img { height: 28px; width: auto; margin: -4px 2px -4px -6px; }
+.kf-canvas__cap { margin: var(--space-2) 0 0; }
+.kf-bar { background: var(--paper-raised); border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: 0 var(--space-6) var(--space-6); display: grid; gap: var(--space-4); }
+.kf-bar__tabs { display: flex; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+.kf-tab { flex: 1 0 auto; display: grid; gap: 2px; text-align: left; padding: var(--space-4) var(--space-4) var(--space-3); background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; color: var(--ink-muted); font: 600 14px/20px var(--font-sans); cursor: pointer; }
+.kf-tab small { font-weight: 400; font-size: 12px; line-height: 16px; max-width: 16em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kf-tab:hover { color: var(--ink); }
+.kf-tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--rose); }
+.kf-bar__panel { display: grid; gap: var(--space-3); }
+.kf-bar__hint { margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.kf-bar__next { justify-self: start; }
+@media (max-width: 767px) {
+  /* Phone builder: the bouquet stays pinned under the nav while the options scroll beneath it,
+     so customers always see what they are changing. The bar flows in the page instead of covering the canvas. */
+  .kf-studio { gap: var(--space-3); }
+  .kf-canvas { position: sticky; top: calc(64px + env(safe-area-inset-top, 0px)); z-index: 6; height: 38vh; height: 38svh; min-height: 220px; padding: var(--space-3); box-shadow: 0 10px 20px -12px rgba(42,33,28,.25); will-change: height; }
+  .kf-canvas__tip { overflow: hidden; }
+  .kf-canvas__cap { display: none; }
+  .kf-canvas__foot { margin-top: var(--space-1); gap: var(--space-2); }
+  .stem-rail { gap: 4px; padding: 4px; }
+  .canvas-undo { top: var(--space-2); left: var(--space-2); height: 36px; padding: 0 10px; font-size: 12px; }
+  .canvas-clear { left: auto; right: var(--space-2); }
+  .order-bar:not([hidden]) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-4) calc(var(--space-2) + env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-top: 1px solid var(--line); box-shadow: 0 -8px 20px -14px rgba(42,33,28,.3); }
+  .order-bar__sum { display: grid; line-height: 1.2; }
+  .order-bar__sum b { font: 700 18px/24px var(--font-sans); font-variant-numeric: tabular-nums; }
+  .order-bar__sum small { font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+  .order-bar__go { min-height: 48px; padding-inline: var(--space-4); white-space: nowrap; font-size: 15px; flex: none; }
+  .order-bar__sum { min-width: 0; }
+  .order-bar__sum small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .kf-studio { padding-bottom: 72px; }
+  .kf-chips--holder { display: grid; grid-template-columns: 1fr 1fr; }
+  .kf-chips--holder .kf-chip { flex-direction: column; justify-content: center; gap: 2px; min-height: 0; padding: var(--space-2); border-radius: var(--radius-md); text-align: center; line-height: 18px; position: relative; }
+  .kf-chips--holder .kf-chip[aria-checked="true"] { padding: calc(var(--space-2) - 1px); }
+  .kf-chips--holder .kf-chip[aria-checked="true"]::before { position: absolute; top: 6px; right: 8px; }
+  .kf-chips--holder .kf-chip img { height: 56px; margin: 0 0 2px; }
+  .kf-chips--holder .kf-chip small { display: block; font-weight: 400; }
+  .kf-chips--holder .kf-chip small::before { content: none; }
+  .stem-rail--left { left: var(--space-2); } .stem-rail--right { right: var(--space-2); }
+  .stem-tools__name { display: none; }
+  .stem-tools__lbl { min-width: 36px; font-size: 11px; }
+  .stem-tools__btn { min-width: 38px; height: 38px; }
+  .stem-tools__btn--txt { padding: 0 8px; font-size: 12px; }
+  .kf-bar { padding: 0 var(--space-4) var(--space-4); scroll-margin-top: calc(64px + 200px + 16px); }
+  .kf-bar__tabs { margin: 0 calc(-1 * var(--space-4)); padding: 0 var(--space-2); }
+  .kf-tab { flex: 1 0 auto; min-height: 56px; padding: var(--space-3) var(--space-3) var(--space-2); }
+  .kf-bar__next { justify-self: stretch; min-height: 48px; }
+  .qty-list { grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+  .qty { display: grid; grid-template-columns: 34px minmax(0, 1fr); grid-template-areas: "img name" "ctrl ctrl"; gap: 4px var(--space-2); align-items: center; padding: 6px; }
+  .qty--on { padding: 5px; }
+  .qty img { grid-area: img; height: 34px; width: 34px; }
+  .qty__name { grid-area: name; font-size: 13px; line-height: 17px; }
+  .qty__name b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .qty__name small { font-size: 11px; line-height: 15px; }
+  .qty__ctrl { grid-area: ctrl; justify-content: space-between; }
+  .qty__btn { width: 40px; height: 40px; font-size: 20px; }
+  .kf-chips .kf-chip { min-height: 48px; }
+  .kf-gallery { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .kf-card__body { padding: var(--space-3); }
+  .kf-card .kf-h3 { font-size: 18px; line-height: 24px; }
+  .kf-card__body .kf-muted { font-size: 13px; line-height: 18px; }
+  .kf-card__link { display: flex; align-items: center; min-height: 44px; margin-top: 0; font-size: 13px; }
+  .kf-checkout__form, .kf-summary { padding: var(--space-4); }
+  .kf-summary .kf-btn--whatsapp { min-height: 52px; font-size: 16px; }
+  .kf-hero__ctas .kf-btn { flex: 1 1 auto; min-height: 48px; }
+  .kf-social a { min-height: 44px; }
+  .kf-nav__name { padding-block: 10px; }
+  .section__head { margin-bottom: var(--space-6); }
+  .zones-head { margin-top: var(--space-8); }
+}
+
+.kf-checkout { display: grid; gap: var(--space-6); }
+.kf-checkout > * { min-width: 0; }
+@media (min-width: 900px) { .kf-checkout { grid-template-columns: 1fr 360px; align-items: start; } }
+.kf-checkout__form { background: var(--paper-raised); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-6); display: grid; gap: var(--space-4); }
+.kf-summary { background: var(--paper-raised); border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: var(--space-6); display: grid; gap: var(--space-4); }
+.kf-summary dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-4); font-size: 14px; line-height: 20px; }
+.kf-summary dt { color: var(--ink-muted); }
+.kf-summary dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.kf-total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: var(--space-4); }
+.kf-price { font: 700 20px/28px var(--font-sans); color: var(--rose-deep); font-variant-numeric: tabular-nums; }
+
+.kf-gallery { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.kf-card { background: var(--paper-raised); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+.kf-card__photo { aspect-ratio: 4 / 5; background: var(--blush); display: grid; place-items: center; color: var(--ink-muted); font-size: 14px; position: relative; }
+.kf-card__photo .stage { height: 90%; margin-top: 6%; }
+.kf-card__body { padding: var(--space-4); display: grid; gap: var(--space-1); align-content: start; }
+.kf-card__link { font: 600 14px/20px var(--font-sans); color: var(--rose-deep); text-decoration: none; margin-top: var(--space-2); }
+.kf-card__link:hover { text-decoration: underline; }
+.kf-badge { display: inline-block; padding: 2px var(--space-2); border-radius: var(--radius-sm); font: 600 12px/16px var(--font-sans); background: var(--sun); color: var(--ink); }
+.kf-card__photo .kf-badge { position: absolute; top: var(--space-3); left: var(--space-3); }
+
+.kf-steps { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); counter-reset: kf; padding: 0; margin: 0; list-style: none; }
+.kf-steps li { counter-increment: kf; display: grid; gap: var(--space-2); align-content: start; }
+.kf-steps li::before { content: counter(kf); display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-pill); background: var(--leaf); color: #ffffff; font: 600 16px/1 var(--font-sans); }
+.kf-zones-scroll { overflow-x: auto; }
+.kf-zones { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.kf-zones th, .kf-zones td { text-align: left; padding: var(--space-3) var(--space-2) var(--space-3) 0; border-bottom: 1px solid var(--line); }
+.kf-zones th { color: var(--ink-muted); font-weight: 600; }
+.kf-zones td:last-child, .kf-zones th:last-child { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+.kf-tag { display: inline-block; padding: 2px var(--space-2); border-radius: var(--radius-sm); background: var(--leaf); color: #ffffff; font: 600 12px/16px var(--font-sans); }
+
+.kf-footer { background: var(--leaf); color: #ffffff; padding-block: var(--space-12) var(--space-8); }
+.kf-footer a { color: #ffffff; }
+.kf-footer__grid { display: grid; gap: var(--space-8); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.kf-footer h3 { font: 600 12px/16px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 var(--space-3); }
+.kf-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+.kf-footer__name { font-family: var(--font-display); font-size: 28px; line-height: 32px; margin: 0 0 var(--space-2); }
+.kf-footer__base { margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid rgba(255,255,255,.3); font-size: 14px; }
+.kf-social { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.kf-social a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-4); border: 1px solid rgba(255,255,255,.7); border-radius: var(--radius-pill); text-decoration: none; font: 600 14px/20px var(--font-sans); }
+.kf-social a:hover { background: rgba(255,255,255,.15); }
+
+.kf-knit { font-family: var(--font-knit); font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; color: var(--knit-slate); }
+.kf-knit.kf-h1 { line-height: 62px; }
+.kf-knit.kf-h2 { line-height: 44px; }
+@media (max-width: 640px) { .kf-knit.kf-h1 { line-height: 46px; } .kf-knit.kf-h2 { line-height: 36px; } }
+.kf-knit__w { white-space: nowrap; }
+.kf-knit__l { --c: var(--knit-slate); display: inline-block; position: relative; color: var(--c);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M1.5 1.5 5 5.5 8.5 1.5' fill='none' stroke='white' stroke-opacity='.5' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"), linear-gradient(var(--c), var(--c));
+  background-size: 0.22em 0.18em, 100% 100%; background-position: center top, 0 0;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.kf-knit__l--2, .kf-knit__l--4, .kf-knit__l--6 { top: 0.04em; }
+.kf-knit__l--2 { --c: var(--knit-clay); }
+.kf-knit__l--3 { --c: var(--knit-oat); }
+.kf-knit__l--4 { --c: var(--knit-sage); }
+.kf-knit__l--5 { --c: var(--knit-mustard); }
+.kf-knit__l--6 { --c: var(--knit-brick); }
+@media (forced-colors: active) { .kf-knit__l { background: none; -webkit-text-fill-color: CanvasText; top: 0; } }
+
+/* ---- page composition ---- */
+.section { padding-block: var(--space-12); }
+@media (min-width: 900px) { .section { padding-block: var(--space-20); } }
+.section--band { background: var(--blush); }
+.section__head { display: grid; gap: var(--space-2); margin-bottom: var(--space-8); max-width: 40em; }
+.section__head .kf-eyebrow { margin: 0; }
+.section__intro { font-size: 18px; line-height: 28px; margin: var(--space-2) 0 0; color: var(--ink-muted); }
+.section--band .section__intro { color: var(--ink); }
+.why { display: grid; gap: var(--space-8); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.why > div { display: grid; gap: var(--space-2); align-content: start; }
+.why p { margin: 0; }
+.zones-head { display: grid; gap: var(--space-1); margin: var(--space-12) 0 var(--space-3); }
+.zones-head p { margin: 0; }
+.small { font-size: 14px; line-height: 20px; margin: 0; }
+.footer-wa { display: grid; gap: var(--space-2); justify-items: start; }
+.footer-wa .num { font-size: 14px; user-select: all; }
+
+/* ===================== Crochet look ===================== */
+/* 1. Stitched edges: a dashed "running stitch" just inside each surface, like a sewn hem. */
+.kf-card, .kf-checkout__form, .kf-summary, .kf-bar, .qty, .kf-chip, .kf-btn { position: relative; }
+.kf-card::after, .kf-canvas::after, .kf-checkout__form::after, .kf-summary::after, .kf-bar::after {
+  content: ""; position: absolute; inset: 6px; border: 1.5px dashed rgba(143,125,112,.5); border-radius: 11px; pointer-events: none; z-index: 3;
+}
+.kf-canvas::after { inset: 7px; }
+.qty::after { content: ""; position: absolute; inset: 3px; border: 1.5px dashed rgba(143,125,112,.4); border-radius: 12px; pointer-events: none; }
+.qty--on::after { border-color: rgba(180,72,90,.75); inset: 2px; }
+.kf-chip::after { content: ""; position: absolute; inset: 3px; border: 1.5px dashed rgba(143,125,112,.35); border-radius: inherit; pointer-events: none; }
+.kf-chip[aria-checked="true"]::after, .kf-chip[aria-pressed="true"]::after { border-color: rgba(180,72,90,.8); inset: 2px; }
+.kf-btn::after { content: ""; position: absolute; inset: 4px; border: 1.5px dashed currentColor; border-radius: inherit; opacity: .5; pointer-events: none; }
+.kf-btn--sm::after { inset: 3px; }
+.kf-btn--secondary::after { inset: 3px; opacity: .35; }
+
+/* 2. Scalloped section edges, like the border of a doily (with little picot holes). */
+.kf-hero, .section--band, .kf-footer { position: relative; }
+.kf-hero::after, .section--band::after, .section--band::before, .kf-footer::before {
+  content: ""; position: absolute; left: 0; right: 0; height: 14px; z-index: 1; pointer-events: none;
+  background-size: 28px 14px; background-repeat: repeat-x;
+}
+.kf-hero::after, .section--band::after { top: 100%;
+  background-image: radial-gradient(circle at 50% 4px, var(--paper) 0 2.2px, transparent 2.8px), radial-gradient(circle at 50% 0, var(--blush) 0 13px, transparent 13.6px); }
+.section--band::before { bottom: 100%;
+  background-image: radial-gradient(circle at 50% 10px, var(--paper) 0 2.2px, transparent 2.8px), radial-gradient(circle at 50% 14px, var(--blush) 0 13px, transparent 13.6px); }
+.kf-footer::before { bottom: 100%;
+  background-image: radial-gradient(circle at 50% 10px, var(--paper) 0 2.2px, transparent 2.8px), radial-gradient(circle at 50% 14px, var(--leaf) 0 13px, transparent 13.6px); }
+.kf-footer { margin-top: 14px; }
+
+/* 3. Soft yarn texture: a faint stockinette "V" knit behind the blush areas, linen on the canvas. */
+.kf-hero, .section--band {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12'%3E%3Cg fill='none' stroke='%23943648' stroke-opacity='.075' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M1.5 1 Q3 7 7 11'/%3E%3Cpath d='M12.5 1 Q11 7 7 11'/%3E%3C/g%3E%3C/svg%3E");
+}
+.kf-canvas {
+  background-color: #fff;
+  background-image: repeating-linear-gradient(0deg, rgba(143,125,112,.045) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(143,125,112,.045) 0 1px, transparent 1px 3px);
+}
+.kf-footer { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M1.5 1 Q3 7 7 11'/%3E%3Cpath d='M12.5 1 Q11 7 7 11'/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* 4. Sewn-on labels in the hero, and string price tags in the gallery. */
+.kf-labels { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0 0 var(--space-6); padding: 0; list-style: none; }
+.kf-label { position: relative; padding: 6px 14px; background: var(--paper-raised); color: var(--ink); font: 600 13px/18px var(--font-sans); border-radius: 4px; box-shadow: 0 1px 1px rgba(42,33,28,.08), 0 3px 8px -4px rgba(42,33,28,.25); transform: rotate(-1.5deg); }
+.kf-label:nth-child(2) { transform: rotate(1.2deg); background: #fff8e8; }
+.kf-label:nth-child(3) { transform: rotate(-.6deg); background: #eef3ee; }
+.kf-label::after { content: ""; position: absolute; inset: 3px; border: 1.2px dashed rgba(148,54,72,.55); border-radius: 2px; pointer-events: none; }
+.kf-tagwrap { position: absolute; top: 22px; right: 16px; z-index: 2; filter: drop-shadow(0 2px 3px rgba(42,33,28,.22)); transform: rotate(9deg); transform-origin: 0 50%; }
+.kf-tagwrap::before { content: ""; position: absolute; left: 9px; bottom: 50%; width: 1.5px; height: 34px; background: var(--knit-clay); transform: rotate(-38deg); transform-origin: 50% 100%; border-radius: 1px; }
+.kf-pricetag { display: block; padding: 5px 12px 5px 22px; font: 700 13px/18px var(--font-sans); color: var(--rose-deep); font-variant-numeric: tabular-nums;
+  background: radial-gradient(circle at 10px 50%, transparent 0 2.6px, #fffdf8 3.2px); clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 50%); }
+
+/* 5. A yarn thread down the page (wide screens), starting from a yarn ball. */
+main { position: relative; }
+.yarn-thread { position: absolute; top: 0; left: calc(50% - 560px - 64px); width: 56px; pointer-events: none; z-index: 2; display: none; overflow: visible; }
+@media (min-width: 1260px) { .yarn-thread { display: block; } }
+.yarn-thread path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Hero art: a yarn ball with a hook */
+.kf-hero__art { display: grid; place-items: center; }
+.kf-hero__art svg { width: min(100%, 340px); height: auto; overflow: visible; }
+@media (min-width: 900px) { .kf-hero__grid { grid-template-columns: 1.25fr .75fr; } }
+@media (max-width: 899px) { .kf-hero__grid { position: relative; } .kf-hero__art { position: absolute; top: -18px; right: 6px; width: 92px; } .kf-hero .kf-eyebrow { padding-right: 84px; } .kf-hero .kf-h1 { padding-right: 60px; } }
+
+/* 6. Crochet icons */
+.cro-ico { width: 56px; height: 56px; display: block; margin-bottom: var(--space-1); }
+.kf-steps li::before { content: none; }
+.step-ico { position: relative; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: var(--paper-raised); box-shadow: inset 0 0 0 2px var(--leaf); }
+.step-ico::after { content: ""; position: absolute; inset: 5px; border: 1.5px dashed rgba(63,94,69,.6); border-radius: 50%; }
+.step-ico svg { width: 30px; height: 30px; }
+.step-ico b { position: absolute; top: -4px; right: -4px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--leaf); color: #fff; font: 700 12px/1 var(--font-sans); }
+
+/* 7. Stitch underline under section headings, drawn stitch by stitch; a yarn ball for the empty canvas. */
+.stitch-line { display: block; width: 0; height: 4px; margin-top: 4px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--rose) 0 9px, transparent 9px 14px); transition: width 1.2s steps(12, end); }
+.stitch-line.is-in { width: 168px; }
+.section--band .stitch-line { background: repeating-linear-gradient(90deg, var(--rose-deep) 0 9px, transparent 9px 14px); }
+.canvas-empty { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4; display: flex; align-items: center; gap: var(--space-2); padding: 6px 14px 6px 8px; border-radius: var(--radius-pill); background: rgba(255,255,255,.92); box-shadow: 0 2px 10px -4px rgba(42,33,28,.3); font: 600 13px/18px var(--font-sans); color: var(--ink); white-space: nowrap; pointer-events: none; }
+.canvas-empty[hidden] { display: none; }
+.canvas-empty svg { width: 28px; height: 28px; animation: kf-bob 1.6s ease-in-out infinite; }
+@keyframes kf-bob { 50% { transform: translateY(-4px) rotate(-12deg); } }
+@media (max-width: 767px) { .canvas-empty { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  .stitch-line { transition: none; } .canvas-empty svg { animation: none; }
+}
+
+/* Trimmed text: the tabs, checkout and first-visit hint already say these */
+#canvas-cap, #canvas-tip, .stem-tools__name { display: none !important; }
+
+/* Ribbon samples: cream satin with the wording printed in script; each ribbon is as long as its text */
+.kf-chips--ribbon { gap: var(--space-3); }
+.kf-chips--ribbon .kf-chip { flex-direction: column; justify-content: center; gap: 6px; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); min-height: 0; }
+.kf-chips--ribbon .kf-chip[aria-checked="true"] { padding: calc(var(--space-3) - 1px) calc(var(--space-4) - 1px); }
+.kf-chips--ribbon .kf-chip[aria-checked="true"]::before { position: absolute; top: 4px; right: 8px; font-size: 12px; }
+.ribbon { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 96px; height: 30px; padding: 0 26px; box-sizing: border-box;
+  background: linear-gradient(180deg, #fbf3e3 0%, #f1e3c8 45%, #f8eedc 60%, #e9d6b4 100%);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%); filter: drop-shadow(0 1px 1px rgba(42,33,28,.15)); }
+.ribbon::before, .ribbon::after { content: ""; position: absolute; left: 12px; right: 12px; height: 1px; background: rgba(160,120,70,.35); }
+.ribbon::before { top: 3px; } .ribbon::after { bottom: 3px; }
+.ribbon__txt { font: 600 17px/1 "Dancing Script", "Brush Script MT", cursive; color: #6f5a44; white-space: nowrap; }
+.ribbon--plain { min-width: 72px; }
+.ribbon__cap { font: 600 12px/16px var(--font-sans); color: var(--ink-muted); }
+.kf-chip[aria-checked="true"] .ribbon__cap { color: var(--rose-deep); }
+/* Live gift card */
+.kf-card-input { resize: none; min-height: 48px; line-height: 22px; font-family: inherit; }
+.kf-field { position: relative; }
+.card-count { justify-self: end; font-size: 12px; line-height: 16px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.gift-card-wrap { display: grid; place-items: center; padding: var(--space-4) 0 var(--space-2); }
+.gift-card { --msg-size: 26px; position: relative; box-sizing: border-box; max-width: 100%; min-height: 120px; padding: 30px 22px 16px; display: grid; align-content: center; gap: 8px; text-align: center;
+  background: #fffaf0; border-radius: 6px; transform: rotate(-2deg); transition: width .25s ease; box-shadow: 0 1px 2px rgba(42,33,28,.1), 0 8px 18px -10px rgba(42,33,28,.35); }
+.gift-card::after { content: ""; position: absolute; inset: 6px; border: 1.2px dashed rgba(180,72,90,.45); border-radius: 3px; pointer-events: none; }
+.gift-card__hole { position: absolute; top: 10px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--paper-raised); box-shadow: inset 0 1px 2px rgba(42,33,28,.35); }
+.gift-card__hole::before { content: ""; position: absolute; left: 3.5px; bottom: 6px; width: 2px; height: 26px; background: var(--knit-clay); border-radius: 1px; transform: rotate(14deg); transform-origin: 50% 100%; }
+.gift-card__msg { margin: 0; font: 600 var(--msg-size)/1.25 "Dancing Script", "Brush Script MT", cursive; color: var(--ink); overflow-wrap: anywhere; transition: font-size .2s ease; }
+.gift-card__msg.is-empty { color: rgba(107,93,84,.55); }
+.gift-card__from { font: 600 11px/14px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--rose-deep); }
+@media (prefers-reduced-motion: reduce) { .gift-card, .gift-card__msg { transition: none; } }
+
+/* Card themes follow the chosen ribbon */
+.gift-card__deco { position: absolute; pointer-events: none; background-repeat: no-repeat; background-size: contain; }
+.gift-card[data-theme="happy"] { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='70'%3E%3Cg opacity='.55'%3E%3Ccircle cx='8' cy='10' r='2.5' fill='%23e8b04a'/%3E%3Crect x='30' y='6' width='6' height='3' rx='1.5' fill='%23b4485a' transform='rotate(25 33 7)'/%3E%3Ccircle cx='62' cy='14' r='2' fill='%23557883'/%3E%3Crect x='78' y='30' width='6' height='3' rx='1.5' fill='%23e8b04a' transform='rotate(-30 81 31)'/%3E%3Ccircle cx='20' cy='44' r='2' fill='%23b4485a'/%3E%3Crect x='48' y='52' width='6' height='3' rx='1.5' fill='%23557883' transform='rotate(60 51 53)'/%3E%3Ccircle cx='84' cy='62' r='2.5' fill='%23b4485a'/%3E%3Ccircle cx='4' cy='64' r='1.8' fill='%23e8b04a'/%3E%3C/g%3E%3C/svg%3E") repeat, #fff4d6; }
+.gift-card[data-theme="happy"]::after { border: 1.6px dashed rgba(201,140,30,.7); }
+.gift-card[data-theme="happy"] .gift-card__msg { color: #6e4a0c; }
+.gift-card[data-theme="happy"] .gift-card__from { color: #9a6a12; }
+.gift-card[data-theme="happy"] .gift-card__deco--a { top: 12px; left: 12px; width: 26px; height: 26px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='%23e8b04a' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='8' fill='%23f3c55a'/%3E%3C/svg%3E"); }
+.gift-card[data-theme="romantic"] { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='64'%3E%3Cg fill='%23b4485a' opacity='.16'%3E%3Cpath d='M12 14c-2-4-8-3-8 1.5 0 4 8 8.5 8 8.5s8-4.5 8-8.5c0-4.5-6-5.5-8-1.5z'/%3E%3Cpath d='M56 40c-1.5-3-6-2.3-6 1.1 0 3 6 6.4 6 6.4s6-3.4 6-6.4c0-3.4-4.5-4.1-6-1.1z'/%3E%3Cpath d='M66 8c-1-2-4-1.5-4 .8 0 2 4 4.2 4 4.2s4-2.2 4-4.2c0-2.3-3-2.8-4-.8z'/%3E%3Cpath d='M24 50c-1-2-4-1.5-4 .8 0 2 4 4.2 4 4.2s4-2.2 4-4.2c0-2.3-3-2.8-4-.8z'/%3E%3C/g%3E%3C/svg%3E") repeat, #fde9ec; }
+.gift-card[data-theme="romantic"]::after { border: 1.6px solid rgba(180,72,90,.5); box-shadow: inset 0 0 0 3px #fde9ec, inset 0 0 0 4px rgba(180,72,90,.3); }
+.gift-card[data-theme="romantic"] .gift-card__msg { color: #8a2e40; }
+.gift-card[data-theme="romantic"] .gift-card__deco--a { top: 12px; right: 14px; width: 22px; height: 20px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cpath d='M16 7C13 1 3 2 3 9.5 3 17 16 27 16 27s13-10 13-17.5C29 2 19 1 16 7z' fill='%23c95b6c'/%3E%3Cpath d='M9 8.5c1-2 3-2.5 4.5-1.5' stroke='%23f6c5cc' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); transform: rotate(12deg); }
+.gift-card[data-theme="romantic"] .gift-card__deco--b { bottom: 12px; left: 14px; width: 14px; height: 13px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cpath d='M16 7C13 1 3 2 3 9.5 3 17 16 27 16 27s13-10 13-17.5C29 2 19 1 16 7z' fill='%23c95b6c'/%3E%3Cpath d='M9 8.5c1-2 3-2.5 4.5-1.5' stroke='%23f6c5cc' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); transform: rotate(-14deg); opacity: .7; }
+.gift-card[data-theme="together"] { background: #eef4f2; }
+.gift-card[data-theme="together"]::after { border: 1.6px dashed rgba(85,120,131,.6); }
+.gift-card[data-theme="together"] .gift-card__msg { color: #2f4a57; }
+.gift-card[data-theme="together"] .gift-card__from { color: #3e5866; }
+.gift-card[data-theme="together"] .gift-card__deco--a { bottom: 12px; right: 14px; width: 40px; height: 24px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 36'%3E%3Ccircle cx='22' cy='18' r='12' fill='none' stroke='%23557883' stroke-width='3.2'/%3E%3Ccircle cx='38' cy='18' r='12' fill='none' stroke='%23e8b04a' stroke-width='3.2'/%3E%3Cpath d='M30.5 8.6a12 12 0 0 1 0 18.8' fill='none' stroke='%23557883' stroke-width='3.2'/%3E%3C/svg%3E"); }
+.gift-card[data-theme="together"] .gift-card__deco--b { top: 22px; left: 14px; right: 14px; height: 12px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14'%3E%3Cpath d='M0 7 C 15 0 25 14 40 7 S 65 0 80 7 S 105 14 120 7' fill='none' stroke='%23557883' stroke-opacity='.35' stroke-width='1.6' stroke-dasharray='4 3'/%3E%3C/svg%3E") repeat-x center / auto 12px; }
+.gift-card[data-theme="plain"] { background: #fffefb; }
+.gift-card[data-theme="plain"]::after { border: 1px solid rgba(143,125,112,.4); }
+.gift-card[data-theme="plain"] .gift-card__msg { color: var(--ink); }
+.gift-card[data-theme="plain"] .gift-card__from { color: var(--ink-muted); }
+/* hand-drawn doodle flowers on the beige page */
+html { background: var(--paper); }
+body { background: transparent; }
+html::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("img/doodles.svg") 0 0 / 420px 360px repeat; }
+@media (max-width: 640px) { html::before { background-size: 336px 288px; } }
+/* save bouquet image */
+.save-img svg { width: 18px; height: 18px; flex: none; }
+.save-img[disabled] { opacity: .45; cursor: not-allowed; }
+.share-steps { display: grid; gap: var(--space-2); padding: var(--space-4); border-radius: var(--radius-md); background: var(--blush); }
+.share-steps__title { margin: 0; font: 600 14px/20px var(--font-sans); color: var(--ink); }
+.share-steps ol { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 14px; line-height: 20px; color: var(--ink); }
+.share-steps__status { margin: 0; font-size: 13px; line-height: 18px; color: var(--leaf); min-height: 0; }
+.share-steps__status:empty { display: none; }
+/* ---- soft motion ---- */
+@keyframes kf-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes kf-bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(-2deg); } }
+@keyframes kf-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(420px, 360px, 0); } }
+@keyframes kf-sway { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(1.6deg); } 70% { transform: rotate(-1.4deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  html::before { inset: -360px 0 0 -420px; animation: kf-drift 140s linear infinite; will-change: transform; }
+  @media (max-width: 640px) { html::before { inset: -288px 0 0 -336px; animation-name: kf-drift-sm; } }
+  .kf-hero .kf-eyebrow, .kf-hero .kf-h1, .kf-hero__sub, .kf-labels, .kf-hero__ctas { animation: kf-rise .8s cubic-bezier(.2,.7,.2,1) both; }
+  .kf-hero .kf-h1 { animation-delay: .08s; } .kf-hero__sub { animation-delay: .18s; } .kf-labels { animation-delay: .28s; } .kf-hero__ctas { animation-delay: .38s; }
+  .kf-hero__art svg { animation: kf-bob 6s ease-in-out infinite; transform-origin: 50% 80%; }
+  .js-rv .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--rv-d, 0s); }
+  .js-rv .rv.rv-in { opacity: 1; transform: none; }
+  .kf-card { transition: transform .35s ease, box-shadow .35s ease; }
+  .kf-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px -18px rgba(42,33,28,.35); }
+  .kf-card .stage { transform-origin: 50% 100%; }
+  .kf-card:hover .stage { animation: kf-sway 2.4s ease-in-out infinite; }
+  .kf-btn { transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .25s ease, box-shadow .25s ease; }
+  .kf-btn:not([disabled]):not([aria-disabled="true"]):hover { transform: translateY(-1px); box-shadow: 0 6px 14px -10px rgba(42,33,28,.45); }
+  .cro-ico { transition: transform .4s cubic-bezier(.3,1.5,.5,1); }
+  .why > div:hover .cro-ico { transform: rotate(-8deg) scale(1.06); }
+}
+@keyframes kf-drift-sm { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(336px, 288px, 0); } }
+/* price tabs */
+.price-tabs { margin-bottom: var(--space-6); }
+.price-tabs .kf-chip small { font: 600 12px/1 var(--font-sans); color: var(--ink-muted); margin-left: 2px; }
+.price-tabs .kf-chip[aria-selected="true"] { background: var(--paper-raised); border: 2px solid var(--rose); padding: calc(var(--space-2) - 1px) calc(var(--space-4) - 1px); }
+.kf-gallery > [hidden] { display: none !important; }
+@keyframes kf-tier { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) { .kf-card.tier-in { animation: kf-tier .45s ease both; } }
+@media (max-width: 640px) { .price-tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--space-4)); padding: 2px var(--space-4) 4px; scrollbar-width: none; margin-bottom: var(--space-4); } .price-tabs::-webkit-scrollbar { display: none; } .price-tabs .kf-chip { flex: none; } }
+/* reviews marquee */
+.reviews { margin-top: var(--space-12); display: grid; gap: var(--space-4); position: relative; z-index: 3; }
+.reviews > .kf-wrap { width: 100%; }
+.reviews .section__head { margin-bottom: var(--space-2); }
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.marquee__track { display: flex; gap: var(--space-4); width: max-content; padding: 6px 0 10px; }
+.rev { flex: none; width: 300px; box-sizing: border-box; margin: 0; padding: var(--space-4) var(--space-5, 20px); background: var(--paper-raised); border-radius: var(--radius-md); box-shadow: 0 6px 16px -12px rgba(42,33,28,.35); display: grid; gap: var(--space-2); align-content: start; position: relative; }
+.rev::after { content: ""; position: absolute; inset: 5px; border: 1.5px dashed var(--line-strong); border-radius: calc(var(--radius-md) - 4px); pointer-events: none; opacity: .7; }
+.rev__stars { color: var(--sun); letter-spacing: 2px; font-size: 15px; line-height: 1; }
+.rev blockquote { margin: 0; font-size: 15px; line-height: 22px; color: var(--ink); }
+.rev figcaption { display: flex; gap: 6px; align-items: baseline; font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.rev figcaption b { color: var(--ink); font-weight: 600; }
+.rev figcaption span::before { content: "· "; }
+@keyframes kf-marq-l { from { transform: translateX(0); } to { transform: translateX(calc(-50% - var(--space-4) / 2)); } }
+@keyframes kf-marq-r { from { transform: translateX(calc(-50% - var(--space-4) / 2)); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .marquee--ltr .marquee__track { animation: kf-marq-r 60s linear infinite; }
+  .marquee--rtl .marquee__track { animation: kf-marq-l 60s linear infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .marquee { overflow-x: auto; } }
+@media (max-width: 640px) { .rev { width: 260px; } .reviews { margin-top: var(--space-8); } }
+/* sticky price tabs */
+.price-tabs { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--nav-h, 64px)); z-index: 5; }
+.price-tabs, .price-tabs.price-tabs { margin-inline: calc(-1 * var(--space-4)); padding: var(--space-2) var(--space-4); border-radius: 0 0 var(--radius-md) var(--radius-md); }
+.price-tabs { pointer-events: none; } .price-tabs .kf-chip { pointer-events: auto; }
+@media (max-width: 640px) { .price-tabs { gap: 6px; } .price-tabs .kf-chip, .price-tabs .kf-chip[aria-selected="true"] { min-height: 36px; padding: 6px 10px; font-size: 13px; line-height: 18px; } .price-tabs .kf-chip[aria-selected="true"] { padding: 5px 9px; } .price-tabs .kf-chip small { display: none; } .pt-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .price-tabs { justify-content: space-between; } .price-tabs .kf-chip { flex: 1 1 0; justify-content: center; white-space: nowrap; } }
+.pt-short { display: none; } @media (max-width: 640px) { .pt-short { display: inline; } }
+@media (max-width: 360px) { .price-tabs { gap: 4px; } .price-tabs .kf-chip, .price-tabs .kf-chip[aria-selected="true"] { font-size: 12px; padding-inline: 6px; } .price-tabs .kf-chip[aria-selected="true"] { padding-inline: 5px; } .price-tabs .kf-chip::before { display: none; } }
+/* glide between tabs */
+.kf-bar__tabs { position: relative; }
+.kf-tab, .kf-tab[aria-selected="true"] { border-bottom-color: transparent; }
+.kf-tab-ink { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; border-radius: 3px 3px 0 0; background: var(--rose); pointer-events: none; transition: transform .42s cubic-bezier(.22,.8,.24,1), width .42s cubic-bezier(.22,.8,.24,1); }
+.kf-bar, #past-work > .kf-wrap { overflow-x: clip; }
+.price-tabs .kf-chip { transition: background-color .3s ease, border-color .3s ease, color .3s ease; }
+@media (prefers-reduced-motion: reduce) { .kf-tab-ink { transition: none; } }
+</style>
+
+<header class="kf-nav"><div class="kf-wrap kf-nav__in">
+  <a class="kf-nav__name" href="#top">KK Florist</a>
+  <nav class="kf-nav__links" aria-label="Main">
+    <a href="#studio">Studio</a><a href="#past-work">Past work</a><a href="#delivery">Delivery</a>
+    <a class="kf-btn kf-btn--primary kf-btn--sm" href="#studio">Build your bouquet</a>
+  </nav>
+</div></header>
+
+<main id="top">
+  <section class="kf-hero"><div class="kf-wrap kf-hero__grid">
+    <div>
+      <h1 class="kf-knit kf-h1">Flowers that stay</h1>
+      <p class="kf-hero__sub">Hand-crocheted bouquets, delivered around KK. No watering, no wilting.</p>
+      <ul class="kf-labels" aria-label="About our bouquets"><li class="kf-label">Handmade in KK</li><li class="kf-label">Made to order</li><li class="kf-label">Lasts for years</li></ul>
+      <div class="kf-hero__ctas">
+        <a class="kf-btn kf-btn--primary" href="#studio">Build your bouquet</a>
+        <a class="kf-btn kf-btn--secondary" href="#past-work">Browse past work</a>
+      </div>
+    </div>
+    <div class="kf-hero__art">
+      <svg class="yarn-ball" viewBox="0 0 260 230" aria-hidden="true">
+        <path d="M58 168 C 34 196, 60 214, 30 226" fill="none" stroke="#b4485a" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="110" cy="110" r="80" fill="#c95b6c"/>
+        <g fill="none" stroke-linecap="round" stroke-width="4">
+          <g stroke="#943648" stroke-opacity=".55"><path d="M36 86 C 80 64 150 64 186 100"/><path d="M31 112 C 80 88 160 90 189 126"/><path d="M40 142 C 88 116 158 120 178 152"/></g>
+          <g stroke="#e9909d" stroke-opacity=".9"><path d="M88 34 C 66 78 68 146 102 186"/><path d="M118 30 C 96 78 100 146 134 184"/><path d="M146 40 C 128 84 132 144 160 168"/></g>
+        </g>
+        <g transform="rotate(-32 160 70)">
+          <rect x="64" y="64" width="186" height="9" rx="4.5" fill="#e8b04a"/>
+          <rect x="176" y="59" width="78" height="19" rx="9.5" fill="#9a6a12"/>
+          <path d="M66 68.5 q-12 0 -12 -9 q0 -7 9 -7" fill="none" stroke="#e8b04a" stroke-width="7" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </div></section>
+
+  <section id="studio" class="section"><div class="kf-wrap">
+    <div class="section__head">
+      <h2 class="kf-knit kf-h2">Build it, we'll stitch it</h2>
+    </div>
+    <div class="kf-studio">
+      <div class="kf-canvas">
+        <div class="stage" id="canvas-art" role="img" aria-label="Preview of your bouquet"></div>
+        <div class="canvas-empty" id="canvas-empty" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 38 C 8 44, 12 46, 6 47" fill="none" stroke="#b4485a" stroke-width="2.4" stroke-linecap="round"/><circle cx="26" cy="22" r="17" fill="#c95b6c"/><g fill="none" stroke-linecap="round" stroke-width="2"><path d="M11 18 C 20 13 33 13 41 21" stroke="#943648" stroke-opacity=".6"/><path d="M10 26 C 20 20 34 21 42 28" stroke="#943648" stroke-opacity=".6"/><path d="M21 6 C 16 16 17 30 24 39" stroke="#f0a9b3"/><path d="M29 5 C 25 15 26 29 33 37" stroke="#f0a9b3"/></g></svg><span>Add flowers below to start</span></div>
+        <button type="button" class="canvas-undo canvas-clear" id="arrange-clear" aria-label="Clear all flowers" hidden><span aria-hidden="true">✕</span> Clear</button>
+        <button type="button" class="canvas-undo" id="arrange-undo" aria-label="Undo last change" hidden><span aria-hidden="true">↶</span> Undo</button>
+        <div class="stem-hint" id="stem-hint" aria-hidden="true" hidden><span class="stem-hint__ring"></span><span class="stem-hint__txt">Drag me, or tap to resize</span></div>
+        <div class="stem-rail stem-rail--left" id="stem-layer" role="group" aria-label="Layer of the selected flower" hidden>
+          <button type="button" class="stem-tools__btn stem-tools__btn--txt" data-act="front" aria-label="Bring to front"><span aria-hidden="true">↑</span> Front</button>
+          <button type="button" class="stem-tools__btn stem-tools__btn--txt" data-act="back" aria-label="Send to back"><span aria-hidden="true">↓</span> Back</button>
+        </div>
+        <div class="stem-rail stem-rail--right" id="stem-sizer" role="group" aria-label="Size of the selected flower" hidden>
+          <button type="button" class="stem-tools__btn" data-act="bigger" aria-label="Make bigger">+</button>
+          <span class="stem-tools__lbl" id="stem-size">100%</span>
+          <button type="button" class="stem-tools__btn" data-act="smaller" aria-label="Make smaller">−</button>
+          <span class="stem-tools__name" id="stem-name"></span>
+        </div>
+        <div class="kf-canvas__foot">
+          <p class="kf-canvas__cap" id="canvas-cap">Your bouquet will appear here as you build it.</p>
+          <p class="kf-canvas__tip" id="canvas-tip">Drag a flower head to move it. Tap one to resize it or move it to the front or back.</p>
+          <button type="button" class="kf-btn kf-btn--secondary kf-btn--sm" id="arrange-reset" hidden>Tidy up</button>
+          <button type="button" class="kf-btn kf-btn--secondary kf-btn--sm save-img" data-save-img disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 14v2h12v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Save image</button>
+        </div>
+      </div>
+      <div class="kf-bar">
+        <div class="kf-bar__tabs" role="tablist" aria-label="Customize"></div>
+        <div class="kf-bar__panel" role="tabpanel" id="kf-panel"></div>
+      </div>
+    </div>
+  </div></section>
+
+  <div class="order-bar" id="order-bar" hidden>
+    <div class="order-bar__sum"><b id="ob-total">RM 0</b><small id="ob-count">Add flowers</small></div>
+    <button type="button" class="kf-btn kf-btn--primary order-bar__go" id="ob-go">Next</button>
+  </div>
+  <section id="checkout" class="section" style="padding-top:0"><div class="kf-wrap">
+    <div class="section__head">
+      <h2 class="kf-knit kf-h2">Delivery and checkout</h2>
+    </div>
+    <div class="kf-checkout">
+      <div class="kf-checkout__form">
+        <h3 class="kf-h3">Delivery</h3>
+        <div class="kf-field"><label for="date">Delivery date</label><input id="date" type="date" class="kf-input"></div>
+        <div class="kf-field"><label for="area">Area</label><select id="area" class="kf-input"></select></div>
+        <div class="kf-field"><label for="to">Recipient's name (optional)</label><input id="to" class="kf-input" maxlength="60" placeholder="Aunty Rosnah"></div>
+        <p class="kf-muted small">Custom bouquets take 3 to 5 days. Need it sooner? Ask us on WhatsApp about ready-made ones.</p>
+      </div>
+      <aside class="kf-summary" aria-live="polite">
+        <h3 class="kf-h3">Your bouquet</h3>
+        <dl id="sum"></dl>
+        <div class="kf-total"><span>Estimated total</span><span class="kf-price" id="total">RM 0</span></div>
+        <div class="share-steps" id="share-steps">
+          <p class="share-steps__title">Send us your design</p>
+          <ol>
+            <li>Tap <b>Save image</b> to save a picture of your bouquet.</li>
+            <li>Tap <b>Send order on WhatsApp</b>. Your order is written out for you.</li>
+            <li>In the chat, tap <b>+</b> or the paperclip, choose <b>Photos</b>, and send the picture so we can stitch it just like yours.</li>
+          </ol>
+          <button type="button" class="kf-btn kf-btn--secondary kf-btn--block save-img" data-save-img disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 14v2h12v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Save image</button>
+          <p class="share-steps__status" id="save-status" role="status" aria-live="polite"></p>
+        </div>
+        <a id="wa" class="kf-btn kf-btn--whatsapp kf-btn--block" target="_blank" rel="noopener" aria-disabled="true">Send order on WhatsApp</a>
+        <p class="kf-muted small" id="hint"></p>
+      </aside>
+    </div>
+  </div></section>
+
+  <section id="past-work" class="section section--band"><div class="kf-wrap">
+    <div class="section__head">
+      <h2 class="kf-knit kf-h2">Bouquets we've made</h2>
+    </div>
+    <div class="kf-chips price-tabs" id="price-tabs" role="tablist" aria-label="Filter by price"></div>
+    <div class="kf-gallery" id="gallery" role="tabpanel" aria-labelledby="price-tabs"></div>
+  </div>
+  <div class="reviews" aria-labelledby="reviews-h">
+    <div class="kf-wrap"><div class="section__head"><h2 class="kf-knit kf-h2" id="reviews-h">Kind words</h2></div></div>
+    <div class="marquee marquee--ltr" id="rev-a"></div>
+    <div class="marquee marquee--rtl" id="rev-b"></div>
+  </div></section>
+
+  <section id="about" class="section"><div class="kf-wrap">
+    <div class="section__head">
+      <h2 class="kf-knit kf-h2">Made to keep</h2>
+    </div>
+    <div class="why">
+      <div><svg class="cro-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 39 C 7 44, 11 46, 5 47" fill="none" stroke="#b4485a" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="23" r="17" fill="#c95b6c"/><g fill="none" stroke-linecap="round" stroke-width="2"><path d="M10 19 C 19 14 32 14 40 22" stroke="#943648" stroke-opacity=".6"/><path d="M9 27 C 19 21 33 22 41 29" stroke="#943648" stroke-opacity=".6"/><path d="M20 7 C 15 17 16 31 23 40" stroke="#f0a9b3"/><path d="M28 6 C 24 16 25 30 32 38" stroke="#f0a9b3"/></g></svg><h3 class="kf-h3">They last for years</h3><p class="kf-muted">Cotton and milk-cotton yarn keeps its shape and colour. Your graduation bouquet still looks like graduation day on the shelf.</p></div>
+      <div><svg class="cro-ico" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-40 24 24)"><rect x="6" y="22" width="40" height="4.5" rx="2.25" fill="#e8b04a"/><rect x="28" y="19.5" width="18" height="9.5" rx="4.75" fill="#9a6a12"/><path d="M7 24.2 q-5 0 -5 -4 q0 -3 4 -3" fill="none" stroke="#e8b04a" stroke-width="3.4" stroke-linecap="round"/></g><path d="M10 40 C 16 34, 22 44, 30 38 S 40 36, 44 42" fill="none" stroke="#557883" stroke-width="2.4" stroke-linecap="round"/></svg><h3 class="kf-h3">Made by hand in KK</h3><p class="kf-muted">Every petal is hooked at our home studio in Kota Kinabalu. One bouquet takes us between 6 and 20 hours.</p></div>
+      <div><svg class="cro-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="5" fill="#f3dcd4" stroke="#b4485a" stroke-width="2.4"/><rect x="12.5" y="12.5" width="23" height="23" rx="3" fill="#fff8e8" stroke="#e8b04a" stroke-width="2.4" stroke-dasharray="4 2.5"/><rect x="18.5" y="18.5" width="11" height="11" rx="2" fill="#557883"/><circle cx="24" cy="24" r="2" fill="#fff"/></svg><h3 class="kf-h3">Kind to allergies</h3><p class="kf-muted">No pollen, no thorns and no water to spill. Safe for hospital visits, offices and homes with cats.</p></div>
+    </div>
+  </div></section>
+
+  <section id="delivery" class="section section--band"><div class="kf-wrap">
+    <div class="section__head">
+      <h2 class="kf-knit kf-h2">From your phone to their door</h2>
+    </div>
+    <ol class="kf-steps">
+      <li><span class="step-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3" fill="none" stroke="#3f5e45" stroke-width="2.2"/><circle cx="16" cy="13" r="3.2" fill="#b4485a"/><path d="M16 16.5 v5" stroke="#3f5e45" stroke-width="1.8" stroke-linecap="round"/><path d="M16 19.5 q-3 -1 -4 -3" fill="none" stroke="#3f5e45" stroke-width="1.6" stroke-linecap="round"/></svg><b>1</b></span><h3 class="kf-h3">Build it</h3><span class="kf-muted">Choose and arrange your flowers, then pick a sleeve.</span></li>
+      <li><span class="step-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7 h22 a2 2 0 0 1 2 2 v12 a2 2 0 0 1 -2 2 h-12 l-6 5 v-5 h-4 a2 2 0 0 1 -2 -2 v-12 a2 2 0 0 1 2 -2 z" fill="none" stroke="#3f5e45" stroke-width="2.2" stroke-linejoin="round"/><g fill="#b4485a"><circle cx="11" cy="15" r="1.8"/><circle cx="16" cy="15" r="1.8"/><circle cx="21" cy="15" r="1.8"/></g></svg><b>2</b></span><h3 class="kf-h3">Send it on WhatsApp</h3><span class="kf-muted">Your order arrives pre-written. We confirm the price, colours and date.</span></li>
+      <li><span class="step-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="13" width="22" height="15" rx="2" fill="none" stroke="#3f5e45" stroke-width="2.2"/><path d="M3.5 9.5 h25 v4 h-25 z" fill="none" stroke="#3f5e45" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 9.5 v18.5" stroke="#b4485a" stroke-width="2.4"/><path d="M16 9.5 c-2 -5 -8 -6 -8 -2.5 c0 2.5 5 2.5 8 2.5 c3 0 8 0 8 -2.5 c0 -3.5 -6 -2.5 -8 2.5" fill="none" stroke="#b4485a" stroke-width="2"/></svg><b>3</b></span><h3 class="kf-h3">We stitch and deliver</h3><span class="kf-muted">We crochet it in 3 to 5 days and hand-deliver it around Kota Kinabalu.</span></li>
+    </ol>
+    <div class="zones-head">
+      <h3 class="kf-h3">Delivery around KK</h3>
+      <p class="kf-muted small">Ready-made bouquets ordered by 12 pm can go out the same day. Free pickup from our studio.</p>
+    </div>
+    <div class="kf-zones-scroll">
+      <table class="kf-zones">
+        <thead><tr><th scope="col">Area</th><th scope="col">Ready-made</th><th scope="col">Fee</th></tr></thead>
+        <tbody id="zones"></tbody>
+      </table>
+    </div>
+  </div></section>
+</main>
+
+<footer class="kf-footer"><div class="kf-wrap">
+  <div class="kf-footer__grid">
+    <div><p class="kf-footer__name">KK Florist</p><p style="margin:0 0 16px">Hand-crocheted bouquets, delivered around Kota Kinabalu.</p>
+      <div class="footer-wa"><a class="kf-btn kf-btn--whatsapp" href="https://wa.me/60123456789" target="_blank" rel="noopener">Chat on WhatsApp</a><span class="num">+60 12-345 6789</span></div></div>
+    <div><h3>Hours</h3><ul><li>Mon–Sat, 9 am – 7 pm</li><li>Sun, 10 am – 4 pm</li><li>Replies on WhatsApp within the hour</li></ul></div>
+    <div><h3>Area served</h3><ul><li>Kota Kinabalu, Likas, Luyang, Damai</li><li>Penampang, Kepayan, Sepanggar</li><li>Tuaran (next day)</li></ul></div>
+    <div><h3>Follow</h3><div class="kf-social"><a href="#" rel="noopener">Instagram</a><a href="#" rel="noopener">Facebook</a><a href="#" rel="noopener">TikTok</a></div></div>
+  </div>
+  <div class="kf-footer__base">© 2026 KK Florist · Kota Kinabalu, Sabah · Terima kasih for supporting local makers!</div>
+</div></footer>
+
+<script>
+/* ---- components/bundle.js (design system): KKFlorist.knit() ---- */
+(function () {
+  function knit(root) {
+    (root || document).querySelectorAll('.kf-knit:not([data-knit])').forEach(function (h) {
+      var text = h.textContent.replace(/\s+/g, ' ').trim();
+      h.setAttribute('data-knit', ''); h.setAttribute('aria-label', text); h.textContent = '';
+      var n = 0, all = document.createElement('span'); all.setAttribute('aria-hidden', 'true');
+      text.split(' ').forEach(function (w, i) {
+        if (i) all.appendChild(document.createTextNode(' '));
+        var word = document.createElement('span'); word.className = 'kf-knit__w';
+        Array.from(w).forEach(function (ch) {
+          var s = document.createElement('span'); s.className = 'kf-knit__l kf-knit__l--' + (n % 6 + 1); n++;
+          s.textContent = ch; word.appendChild(s);
+        });
+        all.appendChild(word);
+      });
+      h.appendChild(all);
+    });
+  }
+  window.KKFlorist = { knit: knit };
+  knit();
+})();
+
+/* ---- Placeholder catalogue: replace names and prices with the real ones ---- */
+var NUMBER = '60123456789';
+var MAX_EACH = 12;
+var CATS = [
+  { id: 'blooms', label: 'Flowers', qty: true, items: [['Roses', 18, 'img/rose.webp'], ['Sunflowers', 20, 'img/sunflower.webp'], ['Daisies', 12, 'img/daisy.webp'], ['Carnations', 15, 'img/carnation.webp'], ['Lavender', 10, 'img/lavender.webp'], ['Daffodils', 18, 'img/daffodil.webp'], ['Bluebells', 16, 'img/bluebell.webp']] },
+  { id: 'holder', label: 'Bouquet holder', items: [['Blush sleeve', 25, 'img/sleeve-blush.webp'], ['Ivory sleeve', 25, 'img/sleeve-ivory.webp'], ['Lavender sleeve', 25, 'img/sleeve-lavender.webp'], ['Rose wrap', 35, 'img/wrap-rose.webp'], ['Dusty blue wrap', 35, 'img/wrap-blue.webp'], ['Forest green wrap', 35, 'img/wrap-green.webp']] },
+  { id: 'wrap', label: 'Ribbon and card', card: true, items: [['Happy day', 0], ['Romantic', 0], ['Always together', 0], ['Plain', 0]] }
+];
+var AREAS = [['Kota Kinabalu city', 0, true], ['Likas / Luyang / Damai', 10, true], ['Penampang / Kepayan', 15, true], ['Sepanggar / Telipok', 20, false], ['Tuaran', 35, false], ['Pickup from our studio', 0, true]];
+var STYLES = {
+  'blush-garden': { name: 'Blush garden', note: 'Birthdays', badge: 'Popular', holder: 'Blush sleeve', blooms: { Roses: 2, Carnations: 2, Daisies: 1 }, wrap: 'Happy day' },
+  'sunrise': { name: 'Kinabalu sunrise', note: 'Get well', holder: 'Ivory sleeve', blooms: { Sunflowers: 2, Daffodils: 2, Daisies: 1 }, wrap: 'Happy day' },
+  'lavender-field': { name: 'Lavender field', note: 'Thank you', holder: 'Lavender sleeve', blooms: { Lavender: 2, Bluebells: 1 }, wrap: 'Plain' },
+  'forever-red': { name: 'Forever red', note: 'Anniversary', holder: 'Ivory sleeve', blooms: { Roses: 7 }, wrap: 'Always together' },
+  'graduation': { name: 'Graduation day', note: 'Graduation', holder: 'Blush sleeve', blooms: { Sunflowers: 3, Roses: 2, Daisies: 2 }, wrap: 'Happy day' },
+  'bluebell-dream': { name: 'Bluebell dream', note: 'Just because', holder: 'Lavender sleeve', blooms: { Bluebells: 2, Daisies: 2, Lavender: 1 }, wrap: 'Romantic' },
+  'little-sunshine': { name: 'Little sunshine', note: 'Cheer up', holder: 'Ivory sleeve', blooms: { Sunflowers: 2, Daisies: 2 }, wrap: 'Happy day' },
+  'garden-party': { name: 'Garden party', note: 'Housewarming', holder: 'Forest green wrap', blooms: { Sunflowers: 4, Roses: 4, Daisies: 3, Lavender: 2 }, wrap: 'Happy day' },
+  'grand-romance': { name: 'Grand romance', note: 'Proposal', badge: 'Showstopper', holder: 'Rose wrap', blooms: { Roses: 12 }, wrap: 'Romantic' },
+  'blue-hour': { name: 'Blue hour', note: 'Mother\u2019s Day', holder: 'Dusty blue wrap', blooms: { Bluebells: 5, Daisies: 4, Lavender: 4, Carnations: 3 }, wrap: 'Always together' }
+};
+function cat(id) { return CATS.filter(function (x) { return x.id === id; })[0]; }
+function price(id, name) { var it = cat(id).items.filter(function (i) { return i[0] === name; })[0]; return it ? it[1] : 0; }
+function stemCount(b) { var n = 0; for (var k in b) n += b[k]; return n; }
+function bloomList(b) { return Object.keys(b).filter(function (k) { return b[k] > 0; }).map(function (k) { return b[k] + ' × ' + k; }).join(', '); }
+function totalFor(o, fee) { var t = price('holder', o.holder) + (fee || 0); for (var k in o.blooms) t += o.blooms[k] * price('blooms', k); return t; }
+
+/* ---- Bouquet preview: the shop's own stem and sleeve photos layered together ---- */
+var IMG = {};
+CATS.forEach(function (c) { c.items.forEach(function (i) { if (i[2]) IMG[i[0]] = i[2]; }); });
+var SAMPLE = { Roses: 2, Carnations: 2, Daisies: 1 };
+function compose(stage, o, empty) {
+  stage.textContent = '';
+  stage.classList.toggle('stage--empty', !!empty);
+  var b = stemCount(o.blooms) ? o.blooms : SAMPLE;
+  // interleave kinds so a mixed bouquet reads mixed: rose, daisy, rose, daisy...
+  var left = {}, kinds = Object.keys(b).filter(function (k) { return b[k] > 0; }), seq = [];
+  kinds.forEach(function (k) { left[k] = b[k]; });
+  while (seq.length < stemCount(b)) kinds.forEach(function (k) { if (left[k]-- > 0) seq.push(k); });
+  var n = seq.length, spread = Math.min(64, 10 * (n - 1)), stems = [];
+  seq.forEach(function (k, i) {
+    var t = n === 1 ? 0 : i / (n - 1) - 0.5;
+    var row = n > 7 ? (i % 2) * 5 : 0; // big bouquets get a second, slightly lower row
+    stems.push({ a: t * spread, h: 64 - Math.abs(t) * 14 - row, k: k });
+  });
+  stems.sort(function (x, y) { return Math.abs(y.a) - Math.abs(x.a); });
+  stems.forEach(function (s, z) {
+    var im = document.createElement('img');
+    im.className = 'st-flower'; im.src = IMG[s.k]; im.alt = ''; im.style.height = s.h + '%'; im.style.zIndex = z + 1;
+    im.style.transform = 'translateX(-50%) rotate(' + s.a.toFixed(1) + 'deg)';
+    stage.appendChild(im);
+  });
+  var src = IMG[o.holder] || IMG['Blush sleeve'];
+  [['st-back', src], ['st-front', src.replace('.webp', '-front.webp')]].forEach(function (p) {
+    var sl = document.createElement('img');
+    sl.className = 'st-sleeve ' + p[0] + (/wrap-/.test(src) ? ' st-wrap' : ''); sl.src = p[1]; sl.alt = '';
+    stage.appendChild(sl);
+  });
+}
+
+/* ---- Arrange: customers drag each stem to place it in the sleeve ---- */
+var layout = [], customized = false, zTop = 100, uid = 0;
+var A_MIN = -62, A_MAX = 62, H_MIN = 42, H_MAX = 80, SC_MIN = 0.7, SC_MAX = 1.4, TOP = 86, selId = null;
+function autoLayout(b) {
+  var left = {}, kinds = Object.keys(b).filter(function (k) { return b[k] > 0; }), seq = [];
+  kinds.forEach(function (k) { left[k] = b[k]; });
+  var total = stemCount(b);
+  while (seq.length < total) kinds.forEach(function (k) { if (left[k]-- > 0) seq.push(k); });
+  var n = seq.length, spread = Math.min(64, 10 * (n - 1));
+  return seq.map(function (k, i) {
+    var t = n === 1 ? 0 : i / (n - 1) - 0.5, row = n > 7 ? (i % 2) * 5 : 0;
+    return { id: ++uid, k: k, a: t * spread, h: 64 - Math.abs(t) * 14 - row, z: Math.round(100 - Math.abs(t) * 100), sc: 1 };
+  });
+}
+var lastSig = '';
+function syncLayout() {
+  var sig = JSON.stringify(order.blooms); if (sig !== lastSig) { lastSig = sig; undoStack = []; }
+  if (!customized) { layout = autoLayout(order.blooms); return; }
+  var have = {};
+  layout.forEach(function (s) { have[s.k] = (have[s.k] || 0) + 1; });
+  // drop stems the customer removed (newest first)
+  Object.keys(have).forEach(function (k) {
+    var extra = have[k] - (order.blooms[k] || 0);
+    for (var i = layout.length - 1; i >= 0 && extra > 0; i--) if (layout[i].k === k) { layout.splice(i, 1); extra--; }
+  });
+  // add new stems in the widest gap
+  Object.keys(order.blooms).forEach(function (k) {
+    for (var need = order.blooms[k] - (have[k] || 0); need > 0; need--) {
+      var best = 0, bestGap = -1;
+      for (var a = -40; a <= 40; a += 4) {
+        var gap = layout.reduce(function (m, s) { return Math.min(m, Math.abs(s.a - a)); }, 99);
+        if (gap > bestGap) { bestGap = gap; best = a; }
+      }
+      layout.push({ id: ++uid, k: k, a: best, h: 60, z: ++zTop, sc: 1 });
+    }
+  });
+}
+function placeStem(el, s) {
+  el.style.height = s.h + '%'; el.style.zIndex = s.z;
+  el.style.transform = 'translateX(-50%) rotate(' + s.a.toFixed(1) + 'deg)' + (s.sc && s.sc !== 1 ? ' scale(' + s.sc + ')' : '');
+}
+function drawSleeve(stage, holder) {
+  var src = IMG[holder] || IMG['Blush sleeve'];
+  [['st-back', src], ['st-front', src.replace('.webp', '-front.webp')]].forEach(function (p) {
+    var sl = document.createElement('img');
+    sl.className = 'st-sleeve ' + p[0] + (/wrap-/.test(src) ? ' st-wrap' : ''); sl.src = p[1]; sl.alt = '';
+    stage.appendChild(sl);
+  });
+}
+function drawTie(stage) {
+  // before a holder is chosen, show the stems gathered with a simple twine tie
+  // no tie: the stems stand on their own until a holder is chosen
+}
+function renderArrange(empty) {
+  var stage = canvasArt;
+  stage.textContent = '';
+  stage.classList.toggle('stage--empty', !!empty);
+  var list = empty ? autoLayout(SAMPLE) : layout;
+  list.forEach(function (s, i) {
+    var el = document.createElement('div'); el.className = 'st-stem';
+    var im = document.createElement('img'); im.src = IMG[s.k]; im.alt = ''; el.appendChild(im);
+    if (!empty) {
+      var h = document.createElement('span'); h.className = 'st-handle'; h.tabIndex = 0; h.setAttribute('role', 'button');
+      h.setAttribute('aria-label', s.k.replace(/s$/, '') + ' ' + (i + 1) + '. Drag, or use arrow keys to move.');
+      el.appendChild(h); bindDrag(el, h, s);
+    }
+    el.dataset.id = s.id; if (!empty && s.id === selId) el.classList.add('is-selected');
+    placeStem(el, s); stage.appendChild(el);
+  });
+  if (empty || !layout.some(function (s) { return s.id === selId; })) selId = null;
+  syncTools(); syncUndo(); if (!empty) maybeHint();
+  if (order.holder || empty) drawSleeve(stage, order.holder); else drawTie(stage);
+  document.getElementById('arrange-reset').hidden = !customized || empty;
+  document.getElementById('canvas-tip').hidden = !!empty;
+  document.getElementById('canvas-empty').hidden = !empty; cap.hidden = !!empty;
+}
+function bindDrag(el, handle, s) {
+  function pivot() {
+    var r = canvasArt.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.bottom - r.height * 0.20, H: r.height };
+  }
+  var grab = null;
+  handle.addEventListener('pointerdown', function (e) {
+    e.preventDefault(); if (pinch) return;
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    var p = pivot(), dx = e.clientX - p.x, dy = p.y - e.clientY;
+    grab = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, wasSel: selId === s.id, snap: snapshot(),
+      a0: s.a - Math.atan2(dx, dy) * 180 / Math.PI, h0: s.h - Math.hypot(dx, dy) / p.H * 100 / (s.sc || 1) };
+    selectStem(s.id);
+  });
+  handle.addEventListener('pointermove', function (e) {
+    if (!grab || grab.id !== e.pointerId) return;
+    if (pinch) { grab = null; el.classList.remove('is-dragging'); return; }
+    if (!grab.moved) {
+      if (Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 6) return; // a tap, not a drag yet
+      grab.moved = true; el.classList.add('is-dragging'); pushUndo(grab.snap);
+    }
+    var p = pivot(), dx = e.clientX - p.x, dy = p.y - e.clientY;
+    s.a = Math.max(A_MIN, Math.min(A_MAX, grab.a0 + Math.atan2(dx, dy) * 180 / Math.PI));
+    s.h = clampH(s, grab.h0 + Math.hypot(dx, dy) / p.H * 100 / (s.sc || 1));
+    placeStem(el, s);
+  });
+  function drop(e) {
+    if (!grab || (e && grab.id !== e.pointerId)) return;
+    var g = grab; grab = null; el.classList.remove('is-dragging');
+    if (g.moved) { markCustom(); return; }
+    // tapping an already selected flower again picks the one underneath it (overlapping heads)
+    if (g.wasSel && e && e.type === 'pointerup') {
+      var under = document.elementsFromPoint(e.clientX, e.clientY).filter(function (n) { return n.classList && n.classList.contains('st-handle'); });
+      if (under.length > 1) {
+        var i = under.indexOf(handle), nxt = under[(i + 1) % under.length];
+        selectStem(Number(nxt.closest('.st-stem').dataset.id));
+      }
+    }
+  }
+  handle.addEventListener('focus', function () { if (selId !== s.id) selectStem(s.id); });
+  handle.addEventListener('pointerup', drop); handle.addEventListener('pointercancel', drop);
+  handle.addEventListener('keydown', function (e) {
+    var d = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, 3], ArrowDown: [0, -3] }[e.key];
+    if (!d) return; e.preventDefault(); pushUndo(snapshot());
+    s.a = Math.max(A_MIN, Math.min(A_MAX, s.a + d[0])); s.h = clampH(s, s.h + d[1]);
+    placeStem(el, s);
+    if (!customized) { customized = true; document.getElementById('arrange-reset').hidden = false; renderCheckout(); }
+  });
+}
+/* First visit: point at one flower so people know it can be dragged and tapped. Shown once. */
+var hinted = false;
+try { hinted = localStorage.getItem('kf-hinted') === '1'; } catch (e) {}
+function maybeHint() {
+  if (hinted || !layout.length) return;
+  var canvas = document.querySelector('.kf-canvas');
+  var r = canvas.getBoundingClientRect(); if (r.height < 200 || r.top < 50 || r.bottom > innerHeight + 40) return; // only when the whole canvas is clearly on screen; retried on scroll
+  hinted = true; try { localStorage.setItem('kf-hinted', '1'); } catch (e) {}
+  setTimeout(function () {
+    var mid = layout.slice().sort(function (x, y) { return Math.abs(x.a) - Math.abs(y.a); })[0]; if (!mid) return;
+    var el = canvasArt.querySelector('.st-stem[data-id="' + mid.id + '"]'); if (!el) return;
+    var h = el.querySelector('.st-handle').getBoundingClientRect(), c = canvas.getBoundingClientRect();
+    var hint = document.getElementById('stem-hint');
+    hint.style.left = (h.left + h.width / 2 - c.left) + 'px'; hint.style.top = (h.top + h.height / 2 - c.top) + 'px';
+    hint.hidden = false; el.classList.add('is-hinting');
+    function stop() { hint.hidden = true; el.classList.remove('is-hinting'); canvas.removeEventListener('pointerdown', stop, true); }
+    canvas.addEventListener('pointerdown', stop, true); setTimeout(stop, 4500);
+  }, 350);
+}
+var hintQ = false;
+addEventListener('scroll', function () { if (hinted || hintQ || !layout.length) return; hintQ = true; setTimeout(function () { hintQ = false; maybeHint(); }, 250); }, { passive: true });
+/* Undo: snapshots of the arrangement. Cleared when the set of stems changes (flowers added or removed). */
+var undoStack = [], pinch = null;
+function snapshot() { return JSON.stringify({ l: layout, c: customized }); }
+function pushUndo(snap) { undoStack.push(snap); if (undoStack.length > 40) undoStack.shift(); syncUndo(); }
+function syncUndo() {
+  document.getElementById('arrange-undo').hidden = !undoStack.length;
+  document.getElementById('arrange-clear').hidden = !layout.length;
+}
+// Clear empties the canvas (all flowers); Undo brings them back.
+document.getElementById('arrange-clear').addEventListener('click', function () {
+  var snap = JSON.stringify({ clear: true, b: order.blooms, l: layout, c: customized });
+  order.blooms = {}; customized = false; selId = null;
+  var keep = undoStack; renderTabs(); renderPanel(); emit(); undoStack = keep; // earlier steps stay undoable
+  pushUndo(snap); document.getElementById('arrange-undo').focus();
+});
+document.getElementById('arrange-undo').addEventListener('click', function () {
+  var snap = undoStack.pop(); if (!snap) return;
+  var o = JSON.parse(snap);
+  if (o.clear) {
+    order.blooms = o.b; layout = o.l; customized = o.c; lastSig = JSON.stringify(order.blooms);
+    var keep = undoStack; renderTabs(); renderPanel(); emit(); undoStack = keep; syncUndo();
+  } else { layout = o.l; customized = o.c; renderArrange(false); renderCheckout(); syncUndo(); }
+  if (undoStack.length) document.getElementById('arrange-undo').focus();
+});
+/* Pinch with two fingers to resize the selected flower. */
+(function () {
+  var stageEl = document.getElementById('canvas-art'), pts = {};
+  function dist() { var k = Object.keys(pts); return Math.hypot(pts[k[0]].x - pts[k[1]].x, pts[k[0]].y - pts[k[1]].y); }
+  stageEl.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'touch') return;
+    pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var s = selected();
+    if (Object.keys(pts).length === 2 && s) { pinch = { d0: dist() || 1, sc0: s.sc || 1, snap: snapshot(), done: false }; }
+  }, true);
+  window.addEventListener('pointermove', function (e) {
+    if (!pts[e.pointerId]) return; pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var s = selected(); if (!pinch || !s || Object.keys(pts).length < 2) return;
+    var sc = Math.round(Math.max(SC_MIN, Math.min(SC_MAX, pinch.sc0 * dist() / pinch.d0)) * 20) / 20;
+    if (sc !== (s.sc || 1)) {
+      if (!pinch.done) { pushUndo(pinch.snap); pinch.done = true; }
+      s.sc = sc; s.h = clampH(s, s.h);
+      var el = canvasArt.querySelector('.st-stem[data-id="' + s.id + '"]'); if (el) placeStem(el, s);
+      syncTools();
+    }
+  });
+  function up(e) {
+    if (!pts[e.pointerId]) return; delete pts[e.pointerId];
+    if (pinch && Object.keys(pts).length < 2) { if (pinch.done) markCustom(); pinch = null; }
+  }
+  window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+})();
+function clampH(s, h) { return Math.max(H_MIN, Math.min(H_MAX, TOP / (s.sc || 1), h)); }
+function markCustom() { if (!customized) { customized = true; document.getElementById('arrange-reset').hidden = false; renderCheckout(); } }
+function selected() { for (var i = 0; i < layout.length; i++) if (layout[i].id === selId) return layout[i]; return null; }
+function selectStem(id) {
+  selId = id;
+  [].forEach.call(canvasArt.querySelectorAll('.st-stem'), function (el) { el.classList.toggle('is-selected', Number(el.dataset.id) === id); });
+  syncTools();
+}
+function syncTools() {
+  var s = selected(), canvas = document.querySelector('.kf-canvas'), tools = canvas;
+  document.getElementById('stem-layer').hidden = document.getElementById('stem-sizer').hidden = !s;
+  canvas.classList.toggle('has-sel', !!s); if (window.kfCanvasFit) window.kfCanvasFit();
+  if (!s) return;
+  var sc = s.sc || 1, zs = layout.map(function (x) { return x.z; });
+  document.getElementById('stem-name').textContent = s.k.replace(/ies$/, 'y').replace(/s$/, '');
+  document.getElementById('stem-size').textContent = Math.round(sc * 100) + '%';
+  tools.querySelector('[data-act="smaller"]').disabled = sc <= SC_MIN + 1e-6;
+  tools.querySelector('[data-act="bigger"]').disabled = sc >= SC_MAX - 1e-6;
+  tools.querySelector('[data-act="front"]').disabled = layout.length < 2 || s.z >= Math.max.apply(null, zs);
+  tools.querySelector('[data-act="back"]').disabled = layout.length < 2 || s.z <= Math.min.apply(null, zs);
+}
+// Stacking: renumber so the order is kept and values stay small (the holder's front layer sits above all stems).
+function restack(s, toFront) {
+  var rest = layout.filter(function (x) { return x !== s; }).sort(function (x, y) { return x.z - y.z; });
+  (toFront ? rest.concat([s]) : [s].concat(rest)).forEach(function (x, i) { x.z = i + 1; });
+  zTop = layout.length;
+}
+document.querySelector('.kf-canvas').addEventListener('click', function (e) {
+  var btn = e.target.closest('.stem-rail [data-act]'), s = selected(); if (!btn || !s) return;
+  var act = btn.dataset.act; pushUndo(snapshot());
+  if (act === 'bigger' || act === 'smaller') {
+    s.sc = Math.round(Math.max(SC_MIN, Math.min(SC_MAX, (s.sc || 1) + (act === 'bigger' ? 0.1 : -0.1))) * 10) / 10;
+    s.h = clampH(s, s.h);
+  } else restack(s, act === 'front');
+  layout.forEach(function (x) {
+    var el = canvasArt.querySelector('.st-stem[data-id="' + x.id + '"]'); if (el) placeStem(el, x);
+  });
+  markCustom(); syncTools();
+  if (btn.disabled) { var other = btn.parentNode.querySelector('[data-act]:not(:disabled)'); if (other) other.focus(); }
+});
+// tapping empty space deselects, but only on a clean single tap (not the first finger of a pinch)
+(function () {
+  var st = document.getElementById('canvas-art'), tap = null;
+  st.addEventListener('pointerdown', function (e) { tap = (!e.target.closest('.st-handle') && selId !== null && !pinch) ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null; });
+  st.addEventListener('pointermove', function (e) { if (tap && (pinch || Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8)) tap = null; });
+  st.addEventListener('pointerup', function (e) { if (tap && tap.id === e.pointerId && !pinch) selectStem(null); tap = null; });
+  st.addEventListener('pointercancel', function () { tap = null; });
+})();
+// Tidy up keeps the customer's left-to-right order and which flower sits where,
+// and only evens out the spacing and heights. A sunflower placed in the middle stays in the middle.
+function tidyLayout() {
+  var n = layout.length; if (!n) return;
+  var sorted = layout.slice().sort(function (x, y) { return x.a - y.a; });
+  var spread = Math.min(64, 10 * (n - 1));
+  sorted.forEach(function (s, i) {
+    var t = n === 1 ? 0 : i / (n - 1) - 0.5, row = n > 7 ? (i % 2) * 5 : 0;
+    s.a = t * spread; s.h = clampH(s, 64 - Math.abs(t) * 14 - row);
+  });
+}
+document.getElementById('arrange-reset').addEventListener('click', function () {
+  pushUndo(snapshot()); tidyLayout(); renderArrange(false); renderCheckout();
+  document.getElementById('arrange-reset').focus();
+});
+
+/* ---- Studio ---- */
+var order = { holder: null, blooms: {}, wrap: 'Happy day', card: '' };
+var active = 'blooms';
+var tabs = document.querySelector('.kf-bar__tabs'), panel = document.getElementById('kf-panel');
+var canvasArt = document.getElementById('canvas-art'), cap = document.getElementById('canvas-cap');
+function chosen(c) {
+  if (c.qty) { var n = stemCount(order.blooms); return n ? n + (n === 1 ? ' stem' : ' stems') : 'Add flowers'; }
+  return order[c.id] || 'Choose after flowers';
+}
+function emit() {
+  var n = stemCount(order.blooms);
+  syncLayout(); renderArrange(!n);
+  cap.textContent = n ? [n + (n === 1 ? ' stem' : ' stems') + ': ' + bloomList(order.blooms), order.holder || 'no holder yet', '“' + order.wrap + '” ribbon'].join(' · ') : 'Add flowers to start. This is a sample until you do.';
+  document.dispatchEvent(new CustomEvent('kf:order', { detail: JSON.parse(JSON.stringify(order)) }));
+}
+var tabInk = null, lastPanelIdx = -1;
+function glide(el, dir) {
+  if (!el.animate || !dir || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  el.animate([{ transform: 'translateX(' + (dir * 56) + 'px)', opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.22,.8,.24,1)' });
+}
+function moveInk() {
+  var on = tabs.querySelector('.kf-tab[aria-selected="true"]'); if (!on || !tabInk) return;
+  tabInk.style.width = on.offsetWidth + 'px'; tabInk.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+}
+function renderTabs() {
+  [].slice.call(tabs.querySelectorAll('.kf-tab')).forEach(function (t) { t.remove(); });
+  if (!tabInk) { tabInk = document.createElement('span'); tabInk.className = 'kf-tab-ink'; tabInk.setAttribute('aria-hidden', 'true'); tabs.appendChild(tabInk); addEventListener('resize', moveInk); if (document.fonts) document.fonts.ready.then(moveInk); }
+  CATS.forEach(function (c) {
+    var t = document.createElement('button');
+    t.type = 'button'; t.className = 'kf-tab'; t.id = 'tab-' + c.id; t.setAttribute('role', 'tab');
+    t.setAttribute('aria-selected', c.id === active); t.setAttribute('aria-controls', 'kf-panel');
+    t.textContent = c.label;
+    var s = document.createElement('small'); s.textContent = chosen(c); t.appendChild(s);
+    t.onclick = function () { active = c.id; renderTabs(); renderPanel(); };
+    tabs.insertBefore(t, tabInk);
+  });
+  moveInk();
+}
+function qtyRow(o) {
+  var row = document.createElement('div'); row.className = 'qty';
+  var name = o[0], n = order.blooms[name] || 0;
+  row.classList.toggle('qty--on', n > 0);
+  row.innerHTML = '<img alt=""><span class="qty__name"><b></b><small></small></span><span class="qty__ctrl"><button type="button" class="qty__btn" data-d="-1">−</button><output class="qty__n" aria-live="polite"></output><button type="button" class="qty__btn" data-d="1">+</button></span>';
+  row.querySelector('img').src = o[2].replace('img/', 'img/heads/');
+  row.querySelector('b').textContent = name;
+  row.querySelector('small').textContent = 'RM ' + o[1] + ' a stem';
+  row.querySelector('.qty__n').textContent = n;
+  var minus = row.querySelector('[data-d="-1"]'), plus = row.querySelector('[data-d="1"]');
+  minus.setAttribute('aria-label', 'One less ' + name); plus.setAttribute('aria-label', 'One more ' + name);
+  minus.disabled = n === 0; plus.disabled = n >= MAX_EACH;
+  [minus, plus].forEach(function (btn) {
+    btn.onclick = function () {
+      var v = Math.max(0, Math.min(MAX_EACH, (order.blooms[name] || 0) + Number(btn.dataset.d)));
+      if (v) order.blooms[name] = v; else delete order.blooms[name];
+      row.replaceWith(qtyRow(o)); renderTabs(); emit();
+      var again = panel.querySelector('[aria-label="' + btn.getAttribute('aria-label') + '"]');
+      if (again && !again.disabled) again.focus();
+    };
+  });
+  return row;
+}
+function renderPanel() {
+  var c = cat(active), idx = CATS.indexOf(c);
+  if (lastPanelIdx !== -1 && idx !== lastPanelIdx) { var gd = idx > lastPanelIdx ? 1 : -1; requestAnimationFrame(function () { glide(panel, gd); }); }
+  lastPanelIdx = idx;
+  panel.textContent = ''; panel.setAttribute('aria-labelledby', 'tab-' + c.id);
+  var hint = document.createElement('p'); hint.className = 'kf-bar__hint'; hint.hidden = true;
+  hint.textContent = c.qty ? 'Choose how many stems of each flower, up to ' + MAX_EACH + ' of each, then drag them into place. You pick the holder next.' : c.id === 'wrap' ? 'Choose the wording printed on the cream ribbon.' : 'Your arrangement goes straight into the sleeve you pick. Go back to Flowers any time to change it.';
+  panel.appendChild(hint);
+  if (c.qty) {
+    var list = document.createElement('div'); list.className = 'qty-list';
+    c.items.forEach(function (o) { list.appendChild(qtyRow(o)); });
+    panel.appendChild(list);
+  } else {
+    var box = document.createElement('div'); box.className = 'kf-chips' + (c.id === 'holder' ? ' kf-chips--holder' : c.id === 'wrap' ? ' kf-chips--ribbon' : '');
+    box.setAttribute('role', 'radiogroup'); box.setAttribute('aria-label', c.label);
+    c.items.forEach(function (o) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'kf-chip'; b.dataset.name = o[0]; b.setAttribute('role', 'radio');
+      if (o[2]) { var th = document.createElement('img'); th.src = o[2]; th.alt = ''; b.appendChild(th); }
+      if (c.id === 'wrap') {
+        // a printed ribbon sample: the ribbon is as long as its wording, like the real cream ribbon
+        var rb = document.createElement('span'); rb.className = 'ribbon';
+        var rt = document.createElement('span'); rt.className = 'ribbon__txt'; rt.textContent = o[0].replace(/\b\w/g, function (m) { return m.toUpperCase(); });
+        rb.appendChild(rt); b.appendChild(rb);
+        b.setAttribute('aria-label', o[0] === 'Plain' ? 'Plain ribbon, no print' : o[0] + ' ribbon');
+      } else b.appendChild(document.createTextNode(o[0]));
+      if (o[1]) { var p = document.createElement('small'); p.textContent = 'RM ' + o[1]; b.appendChild(p); }
+      b.onclick = function () { order[c.id] = o[0]; syncChips(c); renderTabs(); emit(); var gc = document.getElementById('gift-card'); if (gc) gc.dataset.theme = cardTheme(); };
+      box.appendChild(b);
+    });
+    panel.appendChild(box);
+  }
+  if (c.card) {
+    var f = document.createElement('div'); f.className = 'kf-field';
+    f.innerHTML = '<label for="kf-card">Card message (optional)</label><textarea id="kf-card" class="kf-input kf-card-input" maxlength="150" rows="2" placeholder="Happy birthday, Mama!"></textarea><span class="card-count" id="card-count" aria-live="polite"></span>';
+    panel.appendChild(f);
+    // live gift card: grows and steps its lettering down as the message gets longer
+    var pv = document.createElement('div'); pv.className = 'gift-card-wrap'; pv.setAttribute('aria-hidden', 'true');
+    pv.innerHTML = '<div class="gift-card" id="gift-card"><span class="gift-card__deco gift-card__deco--a"></span><span class="gift-card__deco gift-card__deco--b"></span><span class="gift-card__hole"></span><p class="gift-card__msg" id="gift-msg"></p><span class="gift-card__from">KK Florist</span></div>';
+    panel.appendChild(pv);
+    var inp = f.querySelector('textarea'); inp.value = order.card;
+    function fitCard() {
+      var t = inp.value.trim(), n = t.length, card = pv.querySelector('.gift-card'), msg = pv.querySelector('.gift-card__msg');
+      card.dataset.theme = cardTheme();
+      msg.textContent = t || 'Your message appears here';
+      msg.classList.toggle('is-empty', !n);
+      card.style.width = Math.round(Math.min(340, Math.max(190, 150 + n * 2))) + 'px';
+      card.style.setProperty('--msg-size', (n <= 24 ? 26 : n <= 60 ? 23 : n <= 100 ? 21 : 19) + 'px');
+      document.getElementById('card-count').textContent = inp.value.length + ' / 150';
+      inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight + 2, 140) + 'px';
+    }
+    inp.oninput = function () { order.card = inp.value; fitCard(); emit(); };
+    fitCard();
+  }
+  var next = document.createElement(idx < CATS.length - 1 ? 'button' : 'a');
+  next.className = 'kf-btn kf-btn--secondary kf-btn--sm kf-bar__next';
+  if (window.kfSyncBar) window.kfSyncBar();
+  if (idx < CATS.length - 1) { next.type = 'button'; next.textContent = 'Next: ' + CATS[idx + 1].label; next.onclick = function () { active = CATS[idx + 1].id; renderTabs(); renderPanel(); var bar = panel.closest('.kf-bar'); if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: 'start' }); }; }
+  else { next.href = '#checkout'; next.textContent = 'Continue to delivery'; }
+  panel.appendChild(next);
+  if (!c.qty) syncChips(c);
+}
+function cardTheme() { return { 'Happy day': 'happy', 'Romantic': 'romantic', 'Always together': 'together', 'Plain': 'plain' }[order.wrap] || 'plain'; }
+function syncChips(c) {
+  panel.querySelectorAll('.kf-chip').forEach(function (b) { b.setAttribute('aria-checked', order[c.id] === b.dataset.name); });
+}
+function applyStyle(id) {
+  var s = STYLES[id]; if (!s) return;
+  order.holder = s.holder; order.blooms = JSON.parse(JSON.stringify(s.blooms)); order.wrap = s.wrap; customized = false;
+  active = 'blooms'; renderTabs(); renderPanel(); emit();
+}
+
+/* ---- Checkout ---- */
+var area = document.getElementById('area'), dateEl = document.getElementById('date'), toEl = document.getElementById('to');
+AREAS.forEach(function (a) { var o = document.createElement('option'); o.value = a[0]; o.textContent = a[0] + (a[1] ? ' (+RM ' + a[1] + ')' : ' (free)'); area.appendChild(o); });
+var min = new Date(); min.setDate(min.getDate() + 3);
+dateEl.min = min.getFullYear() + '-' + String(min.getMonth() + 1).padStart(2, '0') + '-' + String(min.getDate()).padStart(2, '0');
+[dateEl, area, toEl].forEach(function (e) { e.addEventListener('input', renderCheckout); });
+document.addEventListener('kf:order', renderCheckout);
+function renderCheckout() {
+  var date = dateEl.value, tooSoon = date && date < dateEl.min, n = stemCount(order.blooms);
+  var fee = AREAS.filter(function (a) { return a[0] === area.value; })[0][1];
+  var total = n ? totalFor(order, fee) : 0;
+  var rows = [['Flowers', n ? bloomList(order.blooms) : '—'], ['Stems', n || '—'], ['Holder', order.holder || '—'], ['Ribbon', order.wrap], ['Arrangement', customized ? 'My own (picture to follow)' : 'Florist arranges'], ['Card', order.card || '—'], ['Date', date || '—'], ['Area', area.value]];
+  if (toEl.value.trim()) rows.push(['For', toEl.value.trim()]);
+  var dl = document.getElementById('sum'); dl.textContent = '';
+  rows.forEach(function (r) { var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); });
+  document.getElementById('total').textContent = 'RM ' + total;
+  [].forEach.call(document.querySelectorAll('[data-save-img]'), function (b) { b.disabled = !n; });
+  var missing = [!n && 'some flowers', n && !order.holder && 'a bouquet holder', !date && 'a delivery date'].filter(Boolean);
+  var wa = document.getElementById('wa'), hint = document.getElementById('hint');
+  if (missing.length || tooSoon) {
+    wa.setAttribute('aria-disabled', 'true'); wa.removeAttribute('href');
+    hint.textContent = tooSoon ? 'Custom bouquets need at least 3 days. Pick a later date, or ask us about ready-made ones.' : 'Add ' + missing.join(' and ') + ' to continue.';
+  } else {
+    var text = "Hi! I'd like to order a crochet bouquet:\n" + rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n') + '\nEstimated total: RM ' + total + (savedImg ? "\nI'll send a picture of my bouquet in this chat." : '');
+    wa.href = 'https://wa.me/' + NUMBER + '?text=' + encodeURIComponent(text);
+    wa.setAttribute('aria-disabled', 'false'); hint.textContent = 'This opens WhatsApp with your order written out. We’ll confirm the final price there.';
+  }
+}
+
+/* ---- Gallery + zones ---- */
+var gallery = document.getElementById('gallery');
+Object.keys(STYLES).forEach(function (id) {
+  var s = STYLES[id];
+  var card = document.createElement('article'); card.className = 'kf-card';
+  var ph = document.createElement('div'); ph.className = 'kf-card__photo'; ph.setAttribute('role', 'img'); ph.setAttribute('aria-label', s.name + ': ' + bloomList(s.blooms).toLowerCase() + ' in a ' + s.holder.toLowerCase());
+  if (s.badge) { var b = document.createElement('span'); b.className = 'kf-badge'; b.textContent = s.badge; ph.appendChild(b); }
+  var st = document.createElement('div'); st.className = 'stage'; st.setAttribute('aria-hidden', 'true'); ph.appendChild(st); compose(st, s);
+  var body = document.createElement('div'); body.className = 'kf-card__body';
+  body.innerHTML = '<h3 class="kf-h3"></h3><span class="kf-muted"></span><a class="kf-card__link" href="#studio">Order something like this →</a>';
+  body.querySelector('h3').textContent = s.name;
+  body.querySelector('span').textContent = s.note + ' · ' + stemCount(s.blooms) + ' stems';
+  var tw = document.createElement('span'); tw.className = 'kf-tagwrap'; tw.innerHTML = '<span class="kf-pricetag"></span>'; tw.firstChild.textContent = 'RM ' + totalFor(s); ph.appendChild(tw);
+  body.querySelector('a').addEventListener('click', function () { applyStyle(id); });
+  var pr = totalFor(s); card.dataset.tier = pr <= 100 ? 0 : pr <= 200 ? 1 : 2;
+  card.appendChild(ph); card.appendChild(body); gallery.appendChild(card);
+});
+(function () {
+  var cur0 = 0, TIERS = ['RM100 and below', 'RM101 to RM200', 'RM201 to RM300'], SHORT = ['RM100 & below', 'RM101–200', 'RM201–300'], wrap = document.getElementById('price-tabs'), cur = 0;
+  function show(t) {
+    cur = t;
+    [].forEach.call(wrap.children, function (b, i) { b.setAttribute('aria-selected', i === t); b.setAttribute('aria-pressed', i === t); b.tabIndex = i === t ? 0 : -1; });
+    var dir = t > cur0 ? 1 : t < cur0 ? -1 : 0; cur0 = t;
+    [].forEach.call(gallery.children, function (c) { c.hidden = Number(c.dataset.tier) !== t; });
+    glide(gallery, dir);
+  }
+  TIERS.forEach(function (label, i) {
+    var n = gallery.querySelectorAll('[data-tier="' + i + '"]').length; if (!n) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'kf-chip'; b.setAttribute('role', 'tab');
+    b.innerHTML = '<span class="pt-full"></span><span class="pt-short" aria-hidden="true"></span><small></small>'; b.children[0].textContent = label; b.children[1].textContent = SHORT[i]; b.lastChild.textContent = n;
+    b.addEventListener('click', function () { show(i); jumpTop(); });
+    b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; var nx = (cur + d + 3) % 3; show(nx); wrap.children[nx].focus(); });
+    wrap.appendChild(b);
+  });
+  function navH() { var n = document.querySelector('.kf-nav'); return n ? n.getBoundingClientRect().bottom : 64; }
+  function syncNav() { var n = document.querySelector('.kf-nav'); if (n) document.documentElement.style.setProperty('--nav-h', n.offsetHeight + 'px'); }
+  function stuck() { var t = wrap.getBoundingClientRect().top; wrap.classList.toggle('is-stuck', Math.abs(t - navH()) < 2 && gallery.getBoundingClientRect().top < t + wrap.offsetHeight + 2); }
+  // after switching range while scrolled down, bring the first bouquet of that range into view
+  function jumpTop() {
+    var top = gallery.getBoundingClientRect().top - navH() - wrap.offsetHeight - 12;
+    if (top < 0) window.scrollTo({ top: window.scrollY + top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  syncNav(); addEventListener('resize', syncNav); addEventListener('scroll', stuck, { passive: true }); stuck();
+  show(0);
+})();
+
+/* ---- Customer reviews: two rows drifting in opposite directions ---- */
+(function () {
+  var R = [
+    ['Aina', 'Birthday', 'Bought the Blush garden for my mum. She keeps it on her dressing table and smiles every morning.'],
+    ['Daniel', 'Anniversary', 'Seven red roses that will never wilt. My wife cried, in the good way.'],
+    ['Mei Ling', 'Graduation', 'So much nicer than fresh flowers for convocation. Still looks perfect in my room months later.'],
+    ['Farah', 'Get well', 'Took it to the hospital. No pollen, no water, and the nurses loved it.'],
+    ['Joanne', 'Thank you', 'The lavender is so detailed you can see every stitch. Delivery to Penampang was right on time.'],
+    ['Hafiz', 'Proposal', 'Designed my own bouquet on the website and it came out exactly like my picture. She said yes!'],
+    ['Priya', 'Housewarming', 'A cheerful sunflower bouquet that suits our living room. Friends always ask where it is from.'],
+    ['Wendy', 'Mother\u2019s Day', 'Lovely colours and a sweet handwritten card. Fast replies on WhatsApp too.'],
+    ['Azlan', 'Just because', 'Small but beautiful. The bluebells look so real from far away.'],
+    ['Grace', 'Birthday', 'My daughter is allergic to flowers, so this was perfect. She sleeps next to it.']
+  ];
+  function card(r) {
+    var el = document.createElement('figure'); el.className = 'rev';
+    el.innerHTML = '<div class="rev__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote></blockquote><figcaption><b></b><span></span></figcaption>';
+    el.querySelector('blockquote').textContent = r[2]; el.querySelector('b').textContent = r[0]; el.querySelector('span').textContent = r[1];
+    return el;
+  }
+  [['rev-a', R.slice(0, 5)], ['rev-b', R.slice(5)]].forEach(function (row) {
+    var m = document.getElementById(row[0]), track = document.createElement('div'); track.className = 'marquee__track';
+    for (var k = 0; k < 2; k++) row[1].forEach(function (r) { var c = card(r); if (k) c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+    m.appendChild(track);
+  });
+})();
+var zones = document.getElementById('zones');
+AREAS.slice(0, 5).forEach(function (a) {
+  var tr = document.createElement('tr');
+  tr.innerHTML = '<td></td><td>' + (a[2] ? '<span class="kf-tag">Same day</span>' : 'Next day') + '</td><td></td>';
+  tr.children[0].textContent = a[0]; tr.children[2].textContent = a[1] ? 'RM ' + a[1] : 'Free';
+  zones.appendChild(tr);
+});
+
+renderTabs(); renderPanel(); emit();
+(function () {
+  /* Phones: the pinned bouquet shrinks in step with the scroll (1px of scroll = 1px smaller). A matching
+     bottom margin keeps its space in the page constant, so the options below scroll at normal speed and
+     nothing jumps. Size is derived from scroll position only, so there is no feedback loop. */
+  var canvas = document.querySelector('.kf-canvas'); if (!canvas) return;
+  var tip = document.getElementById('canvas-tip');
+  var mark = document.createElement('div'); mark.setAttribute('aria-hidden', 'true'); mark.style.cssText = 'position:absolute;width:1px;height:1px;pointer-events:none';
+  canvas.parentNode.insertBefore(mark, canvas);
+  var mq = window.matchMedia('(max-width: 767px)'), big = 0, small = 0, line = 0, tipH = 0, last = -1, queued = false;
+  function measure() {
+    canvas.style.height = ''; canvas.style.minHeight = ''; canvas.style.marginBottom = ''; tip.style.maxHeight = ''; tip.style.opacity = '';
+    if (!mq.matches) { last = -1; return; }
+    big = canvas.offsetHeight; small = Math.min(big, Math.max(150, Math.min(190, innerHeight * 0.24)));
+    line = parseFloat(getComputedStyle(canvas).top) || 64; tipH = tip.offsetHeight; canvas.style.minHeight = '0'; last = -1; update();
+  }
+  function update() {
+    queued = false; if (!mq.matches) return;
+    // with a flower selected, keep enough room to see it next to its size and layer buttons
+    var minH = canvas.classList.contains('has-sel') ? Math.min(big, small + 50) : small;
+    var range = big - small, past = Math.max(0, Math.min(range, line - mark.getBoundingClientRect().top));
+    var hgt = Math.max(minH, big - past);
+    if (hgt === last) return; last = hgt;
+    var p = range ? past / range : 0;
+    canvas.style.height = hgt + 'px'; canvas.style.marginBottom = (big - hgt) + 'px';
+    tip.style.maxHeight = (tipH * (1 - p)) + 'px'; tip.style.opacity = String(1 - p);
+  }
+  addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', measure); mq.addEventListener ? mq.addEventListener('change', measure) : mq.addListener(measure);
+  window.kfCanvasFit = function () { last = -1; update(); };
+  /* Phones: a bar pinned to the bottom with the running total and the next step, shown while the studio is on screen. */
+  var bar = document.getElementById('order-bar'), studio = document.getElementById('studio'), checkout = document.getElementById('checkout'), seen = { s: false, c: false };
+  function syncBar() {
+    var n = stemCount(order.blooms);
+    document.getElementById('ob-total').textContent = 'RM ' + (n ? totalFor(order, 0) : 0);
+    document.getElementById('ob-count').textContent = n ? n + (n === 1 ? ' stem' : ' stems') + (order.holder ? ' · ' + order.holder : '') + ' · plus delivery' : 'Add flowers to start';
+    var idx = CATS.findIndex(function (c) { return c.id === active; });
+    var go = document.getElementById('ob-go');
+    go.textContent = !n ? 'Pick flowers' : !order.holder ? 'Choose holder' : idx < CATS.length - 1 ? 'Next: ' + CATS[idx + 1].label.split(' ')[0] : 'Review order';
+    bar.hidden = !(mq.matches && seen.s && !seen.c);
+  }
+  document.getElementById('ob-go').addEventListener('click', function () {
+    var n = stemCount(order.blooms), idx = CATS.findIndex(function (c) { return c.id === active; });
+    var target = !n ? 'blooms' : !order.holder ? 'holder' : idx < CATS.length - 1 ? CATS[idx + 1].id : null;
+    if (!target) { checkout.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    active = target; renderTabs(); renderPanel(); syncBar();
+    document.querySelector('.kf-bar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.target === studio) seen.s = e.isIntersecting; else seen.c = e.isIntersecting; }); syncBar(); }, { rootMargin: '0px 0px -50% 0px' }).observe(studio);
+    new IntersectionObserver(function (es) { seen.c = es[0].isIntersecting; syncBar(); }, { rootMargin: '0px 0px -60% 0px' }).observe(checkout);
+  }
+  document.addEventListener('kf:order', syncBar); tabs.addEventListener('click', function () { setTimeout(syncBar); });
+  window.kfSyncBar = syncBar;
+  measure();
+})();
+/* ---- Crochet touches: stitch underlines and the yarn thread ---- */
+(function () {
+  var heads = document.querySelectorAll('.section__head .kf-h2');
+  [].forEach.call(heads, function (h) { var l = document.createElement('span'); l.className = 'stitch-line'; l.setAttribute('aria-hidden', 'true'); h.insertAdjacentElement('afterend', l); });
+  var lines = document.querySelectorAll('.stitch-line');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -15% 0px' });
+    [].forEach.call(lines, function (l) { io.observe(l); });
+  } else [].forEach.call(lines, function (l) { l.classList.add('is-in'); });
+
+  var main = document.getElementById('top'), NS = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'yarn-thread'); svg.setAttribute('aria-hidden', 'true');
+  var under = document.createElementNS(NS, 'path'), ply = document.createElementNS(NS, 'path'), ball = document.createElementNS(NS, 'g');
+  under.setAttribute('stroke', '#b4485a'); under.setAttribute('stroke-width', '3.5');
+  ply.setAttribute('stroke', '#f0a9b3'); ply.setAttribute('stroke-width', '1.4'); ply.setAttribute('stroke-dasharray', '3 5');
+  ball.innerHTML = '<circle cx="28" cy="0" r="15" fill="#c95b6c"/><path d="M15 -3 C 22 -8 34 -8 41 -1 M14 5 C 22 -1 35 0 42 6" fill="none" stroke="#943648" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/><path d="M24 -14 C 20 -5 21 7 27 14 M32 -14 C 29 -5 30 6 35 12" fill="none" stroke="#f0a9b3" stroke-width="2" stroke-linecap="round"/>';
+  svg.appendChild(under); svg.appendChild(ply); svg.appendChild(ball); main.appendChild(svg);
+  var len = 0, top0 = 0, H = 0;
+  function build() {
+    if (getComputedStyle(svg).display === 'none') return;
+    H = main.offsetHeight; svg.setAttribute('height', H); svg.setAttribute('viewBox', '0 0 56 ' + H); svg.style.height = H + 'px';
+    var x = 28, y0 = 70, d = 'M' + x + ' ' + y0, y = y0, side = 1;
+    var stops = [].map.call(main.querySelectorAll(':scope > section'), function (sec) { return sec.offsetTop + 30; }).filter(function (v) { return v > y0 + 120; });
+    stops.push(H - 30);
+    stops.forEach(function (t, i) {
+      // gentle wave down to the next section, then a small loop like a slipknot
+      var seg = t - y, n = Math.max(1, Math.round(seg / 260)), step = seg / n;
+      for (var k = 0; k < n; k++) { var yy = y + step; d += ' C ' + (x + 16 * side) + ' ' + (y + step * .35) + ' ' + (x - 16 * side) + ' ' + (y + step * .65) + ' ' + x + ' ' + yy; y = yy; side = -side; }
+      if (i < stops.length - 1) { d += ' C ' + (x + 24) + ' ' + (y + 6) + ' ' + (x + 20) + ' ' + (y + 34) + ' ' + x + ' ' + (y + 32) + ' C ' + (x - 18) + ' ' + (y + 30) + ' ' + (x - 14) + ' ' + (y + 6) + ' ' + (x + 2) + ' ' + (y + 16); y += 16; }
+    });
+    under.setAttribute('d', d); ply.setAttribute('d', d);
+    ball.setAttribute('transform', 'translate(0 ' + (y0 - 2) + ')');
+    len = under.getTotalLength(); top0 = y0;
+    under.style.strokeDasharray = len; ply.style.opacity = 1; draw();
+  }
+  function draw() {
+    if (!len) return;
+    var r = main.getBoundingClientRect(), reach = (innerHeight * 0.7 - r.top - top0) / (H - top0);
+    var p = Math.max(0.04, Math.min(1, reach));
+    under.style.strokeDashoffset = len * (1 - p);
+    ply.style.strokeDasharray = '3 5'; ply.style.clipPath = 'inset(0 0 ' + ((1 - p) * 100) + '% 0)';
+  }
+  var q = false; addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(function () { q = false; draw(); }); } }, { passive: true });
+  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else setTimeout(build, 300);
+  setTimeout(build, 800);
+})();
+/* ---- Save image: draw the bouquet onto a picture customers can send us ---- */
+var savedImg = false, dlApi = null;
+if (window.claude && claude.use) claude.use('downloads').then(function (d) { dlApi = d; }, function () {});
+function loadImg(src, cors) { return new Promise(function (ok, no) { var i = new Image(); if (cors) i.crossOrigin = 'anonymous'; i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); }
+function bouquetBlob() { return drawBouquet(false).catch(function () { return drawBouquet(true); }); }
+function drawBouquet(cors) {
+  var W = 1080, H = 1350, SH = 1000, SW = SH * 3 / 4, SX = (W - SW) / 2, SY = 70;
+  var cs = getComputedStyle(document.documentElement), v = function (n, d) { return cs.getPropertyValue(n).trim() || d; };
+  var stems = layout.slice().sort(function (a, b) { return a.z - b.z; });
+  var hsrc = order.holder ? (IMG[order.holder] || IMG['Blush sleeve']) : null;
+  var srcs = ['img/doodles.svg'].concat(stems.map(function (s) { return IMG[s.k]; }));
+  if (hsrc) srcs.push(hsrc, hsrc.replace('.webp', '-front.webp'));
+  return Promise.all([document.fonts ? document.fonts.ready : null].concat(srcs.map(function (u) { return loadImg(u, cors).catch(function () { return null; }); }))).then(function (r) {
+    var ims = r.slice(1), doodle = ims[0], c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    x.fillStyle = v('--paper', '#faf6f0'); x.fillRect(0, 0, W, H);
+    if (doodle) { for (var ty = 0; ty < H; ty += 432) for (var tx = 0; tx < W; tx += 504) x.drawImage(doodle, tx, ty, 504, 432); }
+    var fx = 'filter' in x;
+    function sleeve(im, back) {
+      if (!im) return; var wrap = /wrap-/.test(hsrc), h = SH * (wrap ? .74 : .44), w = h * im.naturalWidth / im.naturalHeight;
+      x.save(); if (back && fx) x.filter = (wrap ? '' : 'brightness(.9) ') + 'drop-shadow(0 8px 14px rgba(42,33,28,.16))';
+      x.drawImage(im, SX + SW / 2 - w / 2, SY + SH - h, w, h); x.restore();
+    }
+    if (hsrc) sleeve(ims[ims.length - 2], true);
+    stems.forEach(function (s, i) {
+      var im = ims[i + 1]; if (!im) return; var h = SH * s.h / 100, w = h * im.naturalWidth / im.naturalHeight;
+      x.save(); x.translate(SX + SW / 2, SY + SH * .8); x.rotate(s.a * Math.PI / 180); x.scale(s.sc || 1, s.sc || 1);
+      x.drawImage(im, -w / 2, -h, w, h); x.restore();
+    });
+    if (hsrc) sleeve(ims[ims.length - 1], false);
+    // label strip
+    var ly = SY + SH + 40; x.textAlign = 'center';
+    x.save(); x.globalAlpha = .92; x.fillStyle = v('--paper', '#faf6f0'); x.beginPath();
+    if (x.roundRect) x.roundRect(60, ly - 12, W - 120, 172, 28); else x.rect(60, ly - 12, W - 120, 172);
+    x.fill(); x.restore();
+    x.fillStyle = v('--ink', '#2a211c'); x.font = '500 46px ' + v('--font-display', 'serif');
+    x.fillText('My crochet bouquet', W / 2, ly + 40);
+    x.fillStyle = v('--ink-muted', '#6b5d53'); x.font = '400 28px ' + v('--font-sans', 'sans-serif');
+    var parts = Object.keys(order.blooms).filter(function (k) { return order.blooms[k] > 0; }).map(function (k) { return order.blooms[k] + ' ' + k.toLowerCase(); });
+    var line = parts.join(' · '); while (x.measureText(line).width > W - 120 && parts.length > 1) { parts.pop(); line = parts.join(' · ') + ' · more'; }
+    x.fillText(line, W / 2, ly + 92);
+    x.fillText([order.holder, order.wrap && order.wrap !== 'Plain' ? order.wrap + ' ribbon' : null].filter(Boolean).join(' · '), W / 2, ly + 132);
+    x.fillStyle = v('--rose', '#b4485a'); x.font = '600 24px ' + v('--font-sans', 'sans-serif');
+    x.fillText(document.querySelector('.kf-nav__name') ? document.querySelector('.kf-nav__name').textContent.trim() : '', W / 2, H - 36);
+    return new Promise(function (ok, no) { c.toBlob(function (b) { b ? ok(b) : no(new Error('blob')); }, 'image/png'); });
+  });
+}
+function saveStatus(t) { var el = document.getElementById('save-status'); if (el) el.textContent = t; }
+function markSaved() { savedImg = true; renderCheckout(); saveStatus('Picture saved. Now send your order on WhatsApp and attach it in the chat.'); }
+[].forEach.call(document.querySelectorAll('[data-save-img]'), function (btn) {
+  btn.addEventListener('click', function () {
+    if (btn.disabled) return; var name = 'my-crochet-bouquet.png'; btn.setAttribute('aria-busy', 'true');
+    bouquetBlob().then(function (blob) {
+      if (dlApi) return dlApi.save({ filename: name, data: blob }).then(markSaved, function (e) {
+        if (e && e.code === 'declined') return; saveStatus('Saving isn’t available here. Take a screenshot of your bouquet instead.');
+      });
+      var file = window.File ? new File([blob], name, { type: 'image/png' }) : null;
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], title: 'My crochet bouquet' }).then(markSaved, function () {});
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); markSaved();
+    }).catch(function () { saveStatus('Something went wrong. Take a screenshot of your bouquet instead.'); })
+      .then(function () { btn.removeAttribute('aria-busy'); });
+  });
+});
+window.kfBouquetBlob = bouquetBlob;
+/* ---- soft reveal on scroll ---- */
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var groups = ['.section__head', '.kf-gallery > *', '.why > div', '.kf-steps > li', '.kf-checkout__form', '.kf-summary', '.kf-zones-scroll', '.kf-footer__grid > *'];
+  var els = [];
+  groups.forEach(function (sel) { [].forEach.call(document.querySelectorAll(sel), function (el, i) { el.classList.add('rv'); el.style.setProperty('--rv-d', Math.min(i % 3, 2) * 0.09 + 's'); els.push(el); }); });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (el) { io.observe(el); });
+  document.documentElement.classList.add('js-rv');
+  // after the reveal finishes, drop the transform so nothing interferes with sticky or fixed parts
+  document.addEventListener('transitionend', function (e) { var t = e.target; if (t.classList && t.classList.contains('rv-in') && e.propertyName === 'transform') { t.classList.remove('rv', 'rv-in'); t.style.removeProperty('--rv-d'); } });
+})();
+</script>
+
+</body></html>
