@@ -630,7 +630,13 @@ html::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 @media (prefers-reduced-motion: reduce) { .kf-tab-ink { transition: none; } }
 </style>
 
-<script>document.documentElement.classList.add('kf-loading');</script>
+<script>
+document.documentElement.classList.add('kf-loading');
+// Always open at the very top: don't restore the old scroll spot or jump to a #section left in the address from an earlier click
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+</script>
 <div class="kf-loader" id="kf-loader" role="status" aria-label="Loading">
   <div class="kf-loader__bg"></div>
   <svg class="kf-loader__badge" viewBox="0 0 120 120" aria-hidden="true">
@@ -641,7 +647,7 @@ html::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   </svg>
 </div>
 <header class="kf-nav"><div class="kf-wrap kf-nav__in">
-  <a class="kf-nav__name" href="#top">KK Florist</a>
+  <a class="kf-nav__name" href="#top" data-to-top>KK Florist</a>
   <nav class="kf-nav__links" aria-label="Main">
     <a href="#studio">Studio</a><a href="#past-work">Past work</a><a href="#delivery">Delivery</a>
     <a class="kf-btn kf-btn--primary kf-btn--sm" href="#studio">Build your bouquet</a>
@@ -1641,7 +1647,7 @@ window.kfBouquetBlob = bouquetBlob;
   var MIN = 2800, MAX = 6000, DUR = 1700, EASE = 'cubic-bezier(.65,0,.2,1)';
   function finish() {
     if (done) return; done = true;
-    scrollTo(0, 0);
+    scrollTo({ top: 0, left: 0, behavior: 'instant' });
     var bg = loader.querySelector('.kf-loader__bg'), lb = loader.querySelector('.kf-loader__badge');
     var hb = document.querySelector('.kf-hero__badge');
     root.classList.add('kf-leaving'); root.classList.remove('kf-loading');
@@ -1692,7 +1698,15 @@ window.kfBouquetBlob = bouquetBlob;
   function ready() { setTimeout(finish, Math.max(0, MIN - (Date.now() - t0))); }
   if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
   setTimeout(finish, MAX);
+  addEventListener('load', function () { if (root.classList.contains('kf-loading')) scrollTo({ top: 0, left: 0, behavior: 'instant' }); });
 })();
+
+/* ---- "KK Florist" in the nav scrolls to the very top of the page (not to under the sticky bar) without leaving #top in the address ---- */
+document.querySelector('[data-to-top]').addEventListener('click', function (e) {
+  e.preventDefault();
+  scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+});
 </script>
 
 </body></html>
