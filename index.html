@@ -466,6 +466,15 @@ html.kf-loading .kf-hero *, html.kf-loading .kf-hero { animation-play-state: pau
 html.kf-intro .kf-hero__badge { animation: none !important; }
 html.kf-leaving:not(.kf-handoff) .kf-hero__badge { visibility: hidden; }
 
+/* Name tag that follows the selected flower on the canvas */
+.stem-tag { position: absolute; left: 0; top: 0; z-index: 6000; pointer-events: none; transform: translate(-50%, calc(-100% - 6px)); display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px 4px 8px; border-radius: var(--radius-pill); background: var(--rose); color: #fff; font: 600 12px/16px var(--font-sans); white-space: nowrap; box-shadow: 0 4px 10px -4px rgba(42,33,28,.4); }
+.stem-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.stem-tag::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; margin-left: -4px; background: var(--rose); transform: rotate(45deg); border-radius: 1px; }
+.stem-tag[hidden] { display: none; }
+/* No double-tap zoom anywhere (pinch zoom still works for accessibility) */
+html, body { touch-action: manipulation; }
+
 /* 6. Crochet icons */
 .cro-ico { width: 56px; height: 56px; display: block; margin-bottom: var(--space-1); }
 .kf-steps li::before { content: none; }
@@ -673,6 +682,7 @@ html::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
         <div class="canvas-empty" id="canvas-empty" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 38 C 8 44, 12 46, 6 47" fill="none" stroke="#b4485a" stroke-width="2.4" stroke-linecap="round"/><circle cx="26" cy="22" r="17" fill="#c95b6c"/><g fill="none" stroke-linecap="round" stroke-width="2"><path d="M11 18 C 20 13 33 13 41 21" stroke="#943648" stroke-opacity=".6"/><path d="M10 26 C 20 20 34 21 42 28" stroke="#943648" stroke-opacity=".6"/><path d="M21 6 C 16 16 17 30 24 39" stroke="#f0a9b3"/><path d="M29 5 C 25 15 26 29 33 37" stroke="#f0a9b3"/></g></svg><span>Add flowers below to start</span></div>
         <button type="button" class="canvas-undo canvas-clear" id="arrange-clear" aria-label="Clear all flowers" hidden><span aria-hidden="true">✕</span> Clear</button>
         <button type="button" class="canvas-undo" id="arrange-undo" aria-label="Undo last change" hidden><span aria-hidden="true">↶</span> Undo</button>
+        <span class="stem-tag" id="stem-tag" aria-hidden="true" hidden></span>
         <div class="stem-hint" id="stem-hint" aria-hidden="true" hidden><span class="stem-hint__ring"></span><span class="stem-hint__txt">Drag me, or tap to resize</span></div>
         <div class="stem-rail stem-rail--left" id="stem-layer" role="group" aria-label="Layer of the selected flower" hidden>
           <button type="button" class="stem-tools__btn stem-tools__btn--txt" data-act="front" aria-label="Bring to front"><span aria-hidden="true">↑</span> Front</button>
@@ -1102,10 +1112,27 @@ function selectStem(id) {
   [].forEach.call(canvasArt.querySelectorAll('.st-stem'), function (el) { el.classList.toggle('is-selected', Number(el.dataset.id) === id); });
   syncTools();
 }
+// The tag sits just above the selected flower's head and follows it while it is dragged, resized or the canvas shrinks.
+var tagRaf = 0;
+function syncTag() {
+  var tag = document.getElementById('stem-tag'), s = selected();
+  if (!s) { tag.hidden = true; cancelAnimationFrame(tagRaf); tagRaf = 0; return; }
+  tag.textContent = s.k.replace(/ies$/, 'y').replace(/s$/, '').replace(/^Lavender$/, 'Lavender');
+  tag.hidden = false;
+  if (!tagRaf) (function follow() {
+    var cur = selected(), el = cur && canvasArt.querySelector('.st-stem[data-id="' + cur.id + '"] .st-handle');
+    if (!el) { tag.hidden = true; tagRaf = 0; return; }
+    var h = el.getBoundingClientRect(), c = document.querySelector('.kf-canvas').getBoundingClientRect();
+    var x = Math.max(c.left + 40, Math.min(c.right - 40, h.left + h.width / 2)), y = Math.max(c.top + 34, h.top + 4);
+    tag.style.left = (x - c.left) + 'px'; tag.style.top = (y - c.top) + 'px';
+    tagRaf = requestAnimationFrame(follow);
+  })();
+}
 function syncTools() {
   var s = selected(), canvas = document.querySelector('.kf-canvas'), tools = canvas;
   document.getElementById('stem-layer').hidden = document.getElementById('stem-sizer').hidden = !s;
   canvas.classList.toggle('has-sel', !!s); if (window.kfCanvasFit) window.kfCanvasFit();
+  syncTag();
   if (!s) return;
   var sc = s.sc || 1, zs = layout.map(function (x) { return x.z; });
   document.getElementById('stem-name').textContent = s.k.replace(/ies$/, 'y').replace(/s$/, '');
